@@ -1,0 +1,29 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "app": {
+      "root": ".",
+      "runtime": "node"
+    },
+    "legacy-jobcopilot": {
+      "root": "legacy-jobcopilot",
+      "runtime": "container"
+    },
+    "web-2": {
+      "root": "legacy-jobcopilot/web",
+      "runtime": "node"
+    },
+    "web": {
+      "root": "web",
+      "runtime": "node"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": {
+        "service": "app"
+      }
+    }
+  ]
+}
