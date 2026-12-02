@@ -3,19 +3,8 @@
   "services": {
     "app": {
       "root": ".",
-      "runtime": "node"
-    },
-    "legacy-jobcopilot": {
-      "root": "legacy-jobcopilot",
-      "runtime": "container"
-    },
-    "web-2": {
-      "root": "legacy-jobcopilot/web",
-      "runtime": "node"
-    },
-    "web": {
-      "root": "web",
-      "runtime": "node"
+      "runtime": "node",
+      "entrypoint": "web/server.js"
     }
   },
   "rewrites": [
