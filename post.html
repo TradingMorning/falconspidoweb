@@ -1023,9 +1023,25 @@ footer{border-top:1px solid var(--line);padding:26px 16px;color:var(--mute);font
     renderRelated(state.related);
   }
 
+  function pingPostView(postId) {
+    try {
+      if (!postId || !API_BASE) return;
+      if (navigator.webdriver) return;
+      if (/bot|crawl|spider|slurp|googlebot|bingbot|yandex|baiduspider|duckduckbot|bytespider|ahrefs|semrush|gptbot|claudebot/i.test(navigator.userAgent || "")) return;
+      var seenKey = "falconspido_viewed_" + postId;
+      if (sessionStorage.getItem(seenKey)) return;
+      sessionStorage.setItem(seenKey, "1");
+      fetch(API_BASE + "/post/view/" + encodeURIComponent(postId), {
+        method: "POST",
+        keepalive: true
+      }).catch(function () { });
+    } catch (_) { }
+  }
+
   function loadPost() {
     if (HAS_SSR_POST) {
       applyLoadedData(window.__INITIAL_SINGLE_POST__, window.__INITIAL_RELATED_POSTS__ || [], "Vercel SSR");
+      pingPostView(state.postId);
       return;
     }
 
