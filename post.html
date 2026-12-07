@@ -59,7 +59,11 @@
 }
 </script>
 
-<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCIgd2lkdGg9IjM2IiBoZWlnaHQ9IjM2IiBhcmlhLWhpZGRlbj0idHJ1ZSI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMmY2YmZmIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMTAyYThmIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiByeD0iMTEiIGZpbGw9InVybCgjZykiLz48cGF0aCBkPSJNNSAzMSBRMjAgMjQgMzUgOCBRMjcgMjQgMTIgMzNaIiBmaWxsPSIjZmZjNTMzIi8+PHRleHQgeD0iOSIgeT0iMjYiIGZvbnQtZmFtaWx5PSJCcmljb2xhZ2UgR3JvdGVzcXVlLEFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI4MDAiIGZvbnQtc2l6ZT0iMTgiIGZpbGw9IiNmZmYiPkZTPC90ZXh0Pjwvc3ZnPg==">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48x48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96x96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
@@ -427,9 +431,25 @@ footer{border-top:1px solid var(--line);padding:26px 16px;color:var(--mute);font
     else el.removeAttribute(attr);
   }
 
+  function buildConciseSeoTitle(rawTitle, kind) {
+    var base = String(rawTitle || "").replace(/#[\p{L}\p{N}_]+/gu, "").replace(/\s+/g, " ").trim();
+    if (!base) base = String(rawTitle || "").replace(/\s+/g, " ").trim();
+    if (!base) base = "Latest " + (kind === "video" ? "Video" : "Photo");
+    base = base.replace(/^[\s\-–—|:.,;!?]+|[\s\-–—|:.,;!?]+$/g, "").trim();
+    if (!base) base = "Latest " + (kind === "video" ? "Video" : "Photo");
+    var maxLen = 48;
+    if (base.length > maxLen) {
+      var cut = base.slice(0, maxLen).trim();
+      var sp = cut.lastIndexOf(" ");
+      if (sp >= 24) cut = cut.slice(0, sp);
+      base = cut.replace(/[\s\-–—|:.,;!?]+$/g, "") + "…";
+    }
+    return base + " - falconspido.com";
+  }
+
   function applyPostSeo(p) {
     var pageUrl = getCanonicalPostUrl(p.id);
-    var titleTag = p.title + " - falconspido.com";
+    var titleTag = buildConciseSeoTitle(p.title, p.kind);
     var desc = buildHighCtrDescription(p);
     var kw = extractKeywords(p);
     var absMedia = toAbsMedia(p.mediaUrl) || p.mediaUrl;

@@ -69,8 +69,11 @@
 }
 </script>
 
-  <link rel="icon"
-    href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCIgd2lkdGg9IjM2IiBoZWlnaHQ9IjM2IiBhcmlhLWhpZGRlbj0idHJ1ZSI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMmY2YmZmIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMTAyYThmIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiByeD0iMTEiIGZpbGw9InVybCgjZykiLz48cGF0aCBkPSJNNSAzMSBRMjAgMjQgMzUgOCBRMjcgMjQgMTIgMzNaIiBmaWxsPSIjZmZjNTMzIi8+PHRleHQgeD0iOSIgeT0iMjYiIGZvbnQtZmFtaWx5PSJCcmljb2xhZ2UgR3JvdGVzcXVlLEFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI4MDAiIGZvbnQtc2l6ZT0iMTgiIGZpbGw9IiNmZmYiPkZTPC90ZXh0Pjwvc3ZnPg==">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -1276,11 +1279,13 @@
       var HAS_SSR_POSTS = Array.isArray(window.__INITIAL_FEED_POSTS__) && window.__INITIAL_FEED_POSTS__.length > 0 && !queryApi;
       var SHOW_ALL_DATES = params.get("all") === "1";
 
+      var INITIAL_TAG = (params.get("tag") || "").replace(/^#+/, "").trim();
+
       var state = {
         allPosts: [],
         filter: "all",
         view: "stream",
-        tagFilter: "",
+        tagFilter: INITIAL_TAG,
         muted: localStorage.getItem("falconspido_feed_muted") !== "false",
         likedIds: loadLikedSet(),
         viewedIds: new Set(),
@@ -1716,6 +1721,16 @@
         }
       }
 
+      function syncTagQueryParam(tag) {
+        try {
+          if (!window.history || !window.history.replaceState) return;
+          var u = new URL(window.location.href);
+          if (tag) u.searchParams.set("tag", tag);
+          else u.searchParams.delete("tag");
+          window.history.replaceState(null, "", u.pathname + (u.search || "") + (u.hash || ""));
+        } catch (_) { }
+      }
+
       function buildCaptionNodes(post, container) {
         if (post.title) {
           var h2 = document.createElement("h2");
@@ -1756,6 +1771,7 @@
               tBtn.textContent = label;
               tBtn.addEventListener("click", function () {
                 state.tagFilter = cleanTag;
+                syncTagQueryParam(cleanTag);
                 renderFeed();
                 window.scrollTo({ top: 0, behavior: "smooth" });
               });
@@ -2327,6 +2343,7 @@
 
       tagClearBtn.addEventListener("click", function () {
         state.tagFilter = "";
+        syncTagQueryParam("");
         renderFeed();
       });
 
