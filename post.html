@@ -21,7 +21,7 @@
 <meta property="og:url" id="ogUrlMeta" content="https://www.falconspido.com/post">
 <meta property="og:title" id="ogTitleMeta" content="Post — Photo &amp; Video | falconspido.com">
 <meta property="og:description" id="ogDescMeta" content="Watch and explore the latest creator photos and short videos on falconspido.com.">
-<meta property="og:image" id="ogImageMeta" content="https://www.falconspido.com/assets/AutoClip_Topmate_Cover_1280x720.png">
+<meta property="og:image" id="ogImageMeta" content="https://www.falconspido.com/assets/falconspido-og-cover.png">
 <meta property="og:image:alt" id="ogImageAltMeta" content="falconspido.com creator post">
 <meta property="og:video" id="ogVideoMeta" content="">
 <meta property="og:video:type" id="ogVideoTypeMeta" content="">
@@ -32,7 +32,7 @@
 <meta name="twitter:card" id="twCardMeta" content="summary_large_image">
 <meta name="twitter:title" id="twTitleMeta" content="Post — Photo &amp; Video | falconspido.com">
 <meta name="twitter:description" id="twDescMeta" content="Watch and explore the latest creator photos and short videos on falconspido.com.">
-<meta name="twitter:image" id="twImageMeta" content="https://www.falconspido.com/assets/AutoClip_Topmate_Cover_1280x720.png">
+<meta name="twitter:image" id="twImageMeta" content="https://www.falconspido.com/assets/falconspido-og-cover.png">
 <meta name="twitter:player" id="twPlayerMeta" content="">
 
 <!-- Structured Data (VideoObject / ImageObject + BreadcrumbList + WebSite) -->
@@ -251,8 +251,12 @@ footer{border-top:1px solid var(--line);padding:26px 16px;color:var(--mute);font
 <footer>
   <p>falconspido.com — Single unified media viewer for videos and photos.</p>
   <div class="foot-links">
-    <a href="/">AutoClip Home</a>
+    <a href="/">Home</a>
     <a href="/feed">Latest Feed</a>
+    <a href="/about">About</a>
+    <a href="/terms">Terms</a>
+    <a href="/privacy">Privacy</a>
+    <a href="/login">Login</a>
   </div>
 </footer>
 
@@ -270,8 +274,8 @@ footer{border-top:1px solid var(--line);padding:26px 16px;color:var(--mute);font
 
   var VERCEL_BACKEND_API = "https://backend-k-web.vercel.app";
   var SITE_ORIGIN = "https://www.falconspido.com";
-  var DEFAULT_COVER = SITE_ORIGIN + "/assets/AutoClip_Topmate_Cover_1280x720.png";
-  var SITE_LOGO = SITE_ORIGIN + "/assets/AutoClip_Topmate_Thumbnail_600x600.png";
+  var DEFAULT_COVER = SITE_ORIGIN + "/assets/falconspido-og-cover.png";
+  var SITE_LOGO = SITE_ORIGIN + "/assets/falconspido-logo-600.png";
 
   var params = new URLSearchParams(window.location.search);
   var queryApi = (params.get("api") || "").trim();

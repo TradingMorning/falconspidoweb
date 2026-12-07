@@ -1,6 +1,6 @@
 # FalconSpido (`falconspidoweb`)
 
-> Unified media feed, creator post viewer (`/feed`, `/post/:id`), and **AutoClip Pro Bundle** landing experience for **[falconspido.com](https://www.falconspido.com)** — powered by a zero-dependency Node.js SSR server with HTTP 206 byte-range video streaming.
+> Unified media feed, creator post viewer (`/feed`, `/post/:id`), public info pages (`/about`, `/terms`, `/privacy`), and optional account access (`/login`, `/signup`) for **[falconspido.com](https://www.falconspido.com)** — powered by a zero-dependency Node.js SSR server.
 
 ---
 

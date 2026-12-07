@@ -26,7 +26,7 @@
   <meta property="og:description"
     content="Explore the latest photos, short videos, and creator reels on falconspido.com. Newest uploads appear first.">
   <meta property="og:image" id="ogImageMeta"
-    content="https://www.falconspido.com/assets/AutoClip_Topmate_Cover_1280x720.png">
+    content="https://www.falconspido.com/assets/falconspido-og-cover.png">
   <meta property="og:image:alt" content="falconspido.com Latest Photos and Videos Feed">
 
   <!-- Twitter Card -->
@@ -35,7 +35,7 @@
   <meta name="twitter:description"
     content="Explore the latest photos, short videos, and creator reels on falconspido.com.">
   <meta name="twitter:image" id="twImageMeta"
-    content="https://www.falconspido.com/assets/AutoClip_Topmate_Cover_1280x720.png">
+    content="https://www.falconspido.com/assets/falconspido-og-cover.png">
 
   <!-- Structured Data (WebSite + BreadcrumbList + CollectionPage) -->
   <script type="application/ld+json" id="feedSchemaJsonLd">
@@ -1187,6 +1187,7 @@
             <polyline points="21 3 21 9 15 9" />
           </svg>
         </button>
+        <a href="/login" class="chip" id="authNavChip" title="Sign in or manage account">Login</a>
       </div>
     </div>
 
@@ -1225,10 +1226,15 @@
   </main>
 
   <footer>
-    <p>falconspido.com — Fast creator media feed built for Vercel.</p>
+    <p>falconspido.com — Open creator media feed.</p>
     <div class="foot-links">
-      <a href="/">AutoClip Home</a>
+      <a href="/">Home</a>
       <a href="/feed">Media Feed</a>
+      <a href="/about">About</a>
+      <a href="/terms">Terms</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/login">Login</a>
+      <a href="/signup">Sign up</a>
       <a href="#top">Back to top</a>
     </div>
   </footer>
@@ -1344,7 +1350,7 @@
         var s = raw.trim();
         if (/^https?:\/\//i.test(s)) return s;
         if (/^data:image\/(png|jpe?g|webp|gif|svg\+xml)[;,]/i.test(s)) return s;
-        if (s.startsWith("/videos/") || s.startsWith("/assets/")) return s;
+        if (s.startsWith("/assets/")) return s;
         if (s.startsWith("/")) return API_BASE + s;
         return "";
       }
@@ -2398,6 +2404,27 @@
           cards[next].scrollIntoView({ behavior: "smooth", block: "start" });
         }
       });
+
+      (function syncFeedAuthChip() {
+        var chip = document.getElementById("authNavChip");
+        if (!chip) return;
+        try {
+          var token = localStorage.getItem("token");
+          var rawUser = localStorage.getItem("user");
+          if (token && rawUser) {
+            var u = JSON.parse(rawUser);
+            var uname = (u && (u.username || u.name)) ? String(u.username || u.name).trim() : "";
+            if (uname) {
+              chip.textContent = "@" + uname;
+              chip.href = "/login";
+              chip.title = "Signed in as @" + uname + " (click for account options)";
+              return;
+            }
+          }
+        } catch (_) { }
+        chip.textContent = "Login";
+        chip.href = "/login";
+      })();
 
       updateGlobalMuteUI();
       loadBackendFeed(false);

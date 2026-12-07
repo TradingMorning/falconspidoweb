@@ -1,8 +1,8 @@
 {
-  "name": "ai-job-copilot-production",
+  "name": "falconspidoweb",
   "version": "2.0.0",
   "type": "module",
-  "description": "AutoClip Pro Bundle — Turn Long Videos into Shorts | falconspido.com",
+  "description": "falconspido.com — Open Creator Videos, Photos & Live Media Feed",
   "main": "web/server.js",
   "scripts": {
     "build": "echo build ok",
@@ -13,9 +13,10 @@
     "node": ">=18.0.0"
   },
   "keywords": [
-    "autoclip",
-    "shorts",
-    "reels"
+    "falconspido",
+    "videos",
+    "photos",
+    "creator-feed"
   ],
   "author": "SoloPrime",
   "license": "MIT"

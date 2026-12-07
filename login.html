@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T46DD54X"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<title>Login — falconspido.com</title>
+<meta name="description" content="Sign in to your falconspido.com account with your username or email. Public feeds remain open to everyone without login.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://www.falconspido.com/login">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="falconspido.com">
+<meta property="og:url" content="https://www.falconspido.com/login">
+<meta property="og:title" content="Login — falconspido.com">
+<meta property="og:description" content="Sign in to your falconspido.com creator account.">
+<meta property="og:image" content="https://www.falconspido.com/assets/falconspido-og-cover.png">
+
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48x48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96x96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--ink:#0d2038;--mute:#53647c;--line:#dbe3ee;--blue:#1d4ed8;--blue-d:#173fb0;--sun:#ffc533;--ok:#0b8a5b;--err:#dc2626;--soft:#eaf0f8}
+@media(prefers-color-scheme:dark){:root{--bg:#0a1424;--card:#111f36;--ink:#eaf1fb;--mute:#9db0c8;--line:#22344f;--blue:#5b8cff;--blue-d:#82a6ff;--ok:#3ddc97;--err:#f87171;--soft:#182946}}
+*{box-sizing:border-box;margin:0}
+body{font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;background:var(--bg);color:var(--ink);min-height:100dvh;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
+h1,h2{font-family:"Bricolage Grotesque","Hanken Grotesk",sans-serif;line-height:1.15;letter-spacing:-.02em}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px;width:100%}
+header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font:800 1.18rem "Bricolage Grotesque",sans-serif}
+.brand i{font-style:normal;color:var(--blue)}
+.bar-acts{display:flex;align-items:center;gap:8px}
+.pill-link{padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:.85rem;font-weight:700}
+.pill-link:hover{border-color:var(--blue)}
+main{flex:1;display:grid;place-items:center;padding:32px 16px}
+.auth-card{width:100%;max-width:430px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:30px 26px;box-shadow:0 18px 46px rgba(13,32,56,.09)}
+.auth-head{text-align:center;margin-bottom:22px}
+.auth-head h1{font-size:1.75rem;margin-bottom:6px}
+.auth-head p{color:var(--mute);font-size:.94rem}
+.banner{padding:11px 13px;border-radius:12px;font-size:.88rem;font-weight:600;margin-bottom:16px;display:none}
+.banner.show{display:block}
+.banner.err{background:color-mix(in srgb,var(--err) 12%,transparent);border:1px solid color-mix(in srgb,var(--err) 35%,transparent);color:var(--err)}
+.banner.ok{background:color-mix(in srgb,var(--ok) 12%,transparent);border:1px solid color-mix(in srgb,var(--ok) 35%,transparent);color:var(--ok)}
+.banner.info{background:var(--soft);border:1px solid var(--line);color:var(--ink)}
+.field{margin-bottom:15px}
+.field label{display:block;font-size:.86rem;font-weight:700;margin-bottom:6px}
+.input-wrap{position:relative}
+.input{width:100%;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-size:.96rem;outline:none;transition:border-color .15s}
+.input:focus{border-color:var(--blue)}
+.toggle-pw{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:0;color:var(--mute);font-size:.82rem;font-weight:700;cursor:pointer;padding:4px 6px}
+.submit-btn{width:100%;margin-top:6px;padding:12px 18px;border:0;border-radius:999px;background:var(--blue);color:#fff;font-weight:700;font-size:.98rem;cursor:pointer;transition:background .15s,transform .15s}
+.submit-btn:hover{background:var(--blue-d);transform:translateY(-1px)}
+.submit-btn:disabled{opacity:.65;cursor:not-allowed;transform:none}
+.auth-foot{text-align:center;margin-top:18px;font-size:.9rem;color:var(--mute)}
+.auth-foot a{color:var(--blue);font-weight:700}
+.auth-foot a:hover{text-decoration:underline}
+.open-note{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);text-align:center;font-size:.84rem;color:var(--mute)}
+.open-note a{color:var(--blue);font-weight:700}
+footer{border-top:1px solid var(--line);padding:20px 16px;text-align:center;color:var(--mute);font-size:.84rem}
+.foot-links{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:6px;font-weight:600}
+.foot-links a:hover{color:var(--ink);text-decoration:underline}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="/">
+      <svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true">
+        <defs><linearGradient id="fsGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f6bff"/><stop offset="1" stop-color="#102a8f"/></linearGradient></defs>
+        <rect width="40" height="40" rx="11" fill="url(#fsGrad)"/>
+        <path d="M5 31 Q20 24 35 8 Q27 24 12 33Z" fill="#ffc533"/>
+        <text x="9" y="26" font-family="Bricolage Grotesque,Arial,sans-serif" font-weight="800" font-size="18" fill="#fff">FS</text>
+      </svg>
+      <span>falconspido<i>.com</i></span>
+    </a>
+    <div class="bar-acts">
+      <a class="pill-link" href="/feed">Browse Feed</a>
+      <a class="pill-link" href="/signup">Sign up</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="auth-card" aria-labelledby="loginTitle">
+    <div class="auth-head">
+      <h1 id="loginTitle">Welcome back</h1>
+      <p>Sign in with your username or email</p>
+    </div>
+
+    <div id="sessionBanner" class="banner info"></div>
+    <div id="errorBanner" class="banner err" role="alert"></div>
+    <div id="successBanner" class="banner ok" role="status"></div>
+
+    <form id="loginForm" novalidate>
+      <div class="field">
+        <label for="identifier">Username or Email</label>
+        <input class="input" id="identifier" name="identifier" type="text" autocomplete="username" placeholder="username or email@example.com" required>
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <div class="input-wrap">
+          <input class="input" id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required style="padding-right:64px">
+          <button type="button" class="toggle-pw" id="togglePw">Show</button>
+        </div>
+      </div>
+      <button type="submit" class="submit-btn" id="submitBtn">Login</button>
+    </form>
+
+    <div class="auth-foot">
+      New to falconspido.com? <a href="/signup">Create an account</a>
+    </div>
+    <div class="open-note">
+      Just browsing? <a href="/feed">Open the public feed without logging in →</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div>falconspido.com — Fast creator media feed</div>
+  <div class="foot-links">
+    <a href="/">Home</a>
+    <a href="/feed">Feed</a>
+    <a href="/about">About</a>
+    <a href="/terms">Terms</a>
+    <a href="/privacy">Privacy</a>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var params = new URLSearchParams(window.location.search);
+  var queryApi = (params.get("api") || "").trim();
+  var API_BASE = (queryApi || (params.get("local") === "1" ? "http://localhost:4000" : "https://backend-k-web.vercel.app")).replace(/\/+$/, "");
+
+  var form = document.getElementById("loginForm");
+  var idInput = document.getElementById("identifier");
+  var pwInput = document.getElementById("password");
+  var togglePw = document.getElementById("togglePw");
+  var submitBtn = document.getElementById("submitBtn");
+  var errEl = document.getElementById("errorBanner");
+  var okEl = document.getElementById("successBanner");
+  var sessionEl = document.getElementById("sessionBanner");
+
+  try {
+    var existingToken = localStorage.getItem("token");
+    var rawUser = localStorage.getItem("user");
+    if (existingToken && rawUser) {
+      var u = JSON.parse(rawUser);
+      var uname = (u && (u.username || u.name)) ? String(u.username || u.name) : "your account";
+      sessionEl.innerHTML = 'Signed in as <strong>@' + uname.replace(/[<>&"]/g, "") + '</strong> · <a href="/feed" style="color:var(--blue);font-weight:700">Go to Feed</a> · <button type="button" id="logoutQuick" style="background:none;border:0;color:var(--err);font-weight:700;cursor:pointer">Log out</button>';
+      sessionEl.classList.add("show");
+      var lo = document.getElementById("logoutQuick");
+      if (lo) lo.addEventListener("click", function () {
+        localStorage.removeItem("token");
+        localStorage.removeItem("user");
+        sessionEl.classList.remove("show");
+      });
+    }
+  } catch (_) { }
+
+  togglePw.addEventListener("click", function () {
+    var show = pwInput.type === "password";
+    pwInput.type = show ? "text" : "password";
+    togglePw.textContent = show ? "Hide" : "Show";
+  });
+
+  form.addEventListener("submit", async function (e) {
+    e.preventDefault();
+    errEl.classList.remove("show");
+    okEl.classList.remove("show");
+
+    var identifier = idInput.value.trim();
+    var password = pwInput.value;
+    if (!identifier || !password) {
+      errEl.textContent = "Please enter your username/email and password.";
+      errEl.classList.add("show");
+      return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Signing in…";
+
+    try {
+      var res = await fetch(API_BASE + "/user/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email: identifier,
+          username: identifier,
+          identifier: identifier,
+          password: password
+        })
+      });
+      var data = await res.json().catch(function () { return {}; });
+      if (!res.ok || !data.token) {
+        throw new Error(data.message || "Invalid credentials. Please verify and try again.");
+      }
+
+      localStorage.setItem("token", data.token);
+      var userObj = data.UserDetail || data.user || null;
+      if (userObj) {
+        localStorage.setItem("user", JSON.stringify(userObj));
+      }
+
+      okEl.textContent = "Logged in successfully! Redirecting to feed…";
+      okEl.classList.add("show");
+      setTimeout(function () {
+        window.location.href = "/feed";
+      }, 650);
+    } catch (err) {
+      errEl.textContent = err.message || "Unable to sign in right now.";
+      errEl.classList.add("show");
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Login";
+    }
+  });
+})();
+</script>
+</body>
+</html>
