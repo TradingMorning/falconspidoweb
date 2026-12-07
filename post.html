@@ -401,6 +401,7 @@ footer{border-top:1px solid var(--line);padding:26px 16px;color:var(--mute);font
       updatedAt: raw.updatedAt || raw.createdAt || (isFinite(createdMs) ? new Date(createdMs).toISOString() : new Date().toISOString()),
       user: {
         username: String((raw.userId && (raw.userId.username || raw.userId.name)) || "falconspido"),
+        handle: String((raw.userId && raw.userId.username) || "").trim(),
         avatar: safeUrl(raw.userId && (raw.userId.profilePicture || raw.userId.profilePic || raw.userId.avatar)),
         verified: Boolean(raw.userId && (raw.userId.isVerified || raw.userId.isEmailVerified))
       }
@@ -512,6 +513,9 @@ footer{border-top:1px solid var(--line);padding:26px 16px;color:var(--mute);font
       }
     };
 
+    var authorSchema = { "@type": "Person", name: p.user.username };
+    if (p.user.handle) authorSchema.url = SITE_ORIGIN + "/profile/" + encodeURIComponent(p.user.handle);
+
     var mediaSchema;
     if (p.kind === "video") {
       mediaSchema = {
@@ -532,8 +536,8 @@ footer{border-top:1px solid var(--line);padding:26px 16px;color:var(--mute);font
         height: p.height || 720,
         encodingFormat: "video/mp4",
         publisher: publisherObj,
-        author: { "@type": "Person", name: p.user.username },
-        creator: { "@type": "Person", name: p.user.username },
+        author: authorSchema,
+        creator: authorSchema,
         interactionStatistic: interactionStatistic,
         keywords: kw,
         isFamilyFriendly: true,
@@ -553,7 +557,7 @@ footer{border-top:1px solid var(--line);padding:26px 16px;color:var(--mute);font
         datePublished: new Date(p.createdAt).toISOString(),
         dateModified: new Date(p.updatedAt).toISOString(),
         publisher: publisherObj,
-        author: { "@type": "Person", name: p.user.username },
+        author: authorSchema,
         interactionStatistic: interactionStatistic,
         keywords: kw,
         isFamilyFriendly: true,
@@ -630,26 +634,35 @@ footer{border-top:1px solid var(--line);padding:26px 16px;color:var(--mute);font
 
     var head = document.createElement("div");
     head.className = "card-head";
+    var profileHref = p.user.handle ? ("/profile/" + encodeURIComponent(p.user.handle)) : "";
+    var avNode;
     if (p.user.avatar) {
-      var av = document.createElement("img");
-      av.className = "avatar";
-      av.src = p.user.avatar;
-      av.alt = p.user.username;
-      av.onerror = function () { av.style.display = "none"; };
-      head.appendChild(av);
+      avNode = document.createElement("img");
+      avNode.className = "avatar";
+      avNode.src = p.user.avatar;
+      avNode.alt = p.user.username;
+      avNode.onerror = function () { avNode.style.display = "none"; };
     } else {
-      var fb = document.createElement("div");
-      fb.className = "avatar-fallback";
-      fb.textContent = (p.user.username || "F").slice(0, 1).toUpperCase();
-      head.appendChild(fb);
+      avNode = document.createElement("div");
+      avNode.className = "avatar-fallback";
+      avNode.textContent = (p.user.username || "F").slice(0, 1).toUpperCase();
+    }
+    if (profileHref) {
+      var avLink = document.createElement("a");
+      avLink.href = profileHref;
+      avLink.appendChild(avNode);
+      head.appendChild(avLink);
+    } else {
+      head.appendChild(avNode);
     }
 
     var creator = document.createElement("div");
     creator.className = "creator";
     var crRow = document.createElement("div");
     crRow.className = "creator-row";
-    var uName = document.createElement("span");
+    var uName = document.createElement(profileHref ? "a" : "span");
     uName.className = "username";
+    if (profileHref) uName.href = profileHref;
     uName.textContent = p.user.username;
     crRow.appendChild(uName);
     if (p.user.verified) {

@@ -1398,6 +1398,7 @@
           createdMs: ts,
           user: {
             username: String((post.userId && (post.userId.username || post.userId.name)) || "falconspido"),
+            handle: String((post.userId && post.userId.username) || "").trim(),
             avatar: safeUrl(post.userId && (post.userId.profilePicture || post.userId.profilePic || post.userId.avatar)),
             verified: Boolean(post.userId && (post.userId.isVerified || post.userId.isEmailVerified))
           }
@@ -1937,8 +1938,9 @@
         creator.className = "creator";
         var cRow = document.createElement("div");
         cRow.className = "creator-row";
-        var uEl = document.createElement("span");
+        var uEl = document.createElement(post.user.handle ? "a" : "span");
         uEl.className = "username";
+        if (post.user.handle) uEl.href = "/profile/" + encodeURIComponent(post.user.handle);
         uEl.textContent = post.user.username;
         cRow.appendChild(uEl);
         if (post.user.verified) {
@@ -2416,8 +2418,8 @@
             var uname = (u && (u.username || u.name)) ? String(u.username || u.name).trim() : "";
             if (uname) {
               chip.textContent = "@" + uname;
-              chip.href = "/login";
-              chip.title = "Signed in as @" + uname + " (click for account options)";
+              chip.href = "/profile/" + encodeURIComponent(uname);
+              chip.title = "View @" + uname + " profile";
               return;
             }
           }
