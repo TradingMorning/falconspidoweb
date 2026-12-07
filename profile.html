@@ -77,6 +77,13 @@ header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 8
 .nav-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
 .pill-btn{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:.84rem;font-weight:700;color:var(--ink);transition:border-color .15s,transform .15s;white-space:nowrap}
 .pill-btn:hover{border-color:var(--blue);transform:translateY(-1px)}
+@media(max-width:480px){
+  .wrap{padding:0 12px}
+  .brand{font-size:1rem;gap:7px}
+  .brand svg{width:30px;height:30px}
+  .nav-actions{gap:6px}
+  .pill-btn{padding:5px 10px;font-size:.78rem}
+}
 
 .crumb-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:16px}
 .crumbs{display:flex;align-items:center;gap:6px;font-size:.82rem;color:var(--mute);flex-wrap:wrap}
@@ -173,7 +180,7 @@ footer{border-top:1px solid var(--line);padding:26px 16px;color:var(--mute);font
     </div>
 
     <div class="nav-actions">
-      <a href="/feed" class="pill-btn">← Live Feed</a>
+      <a href="/feed" class="pill-btn">← Feed</a>
       <a href="/login" class="pill-btn" id="authNavChip">Login</a>
     </div>
   </div>
@@ -206,6 +213,7 @@ footer{border-top:1px solid var(--line);padding:26px 16px;color:var(--mute);font
     <a href="/">Home</a>
     <a href="/feed">Feed</a>
     <a href="/about">About</a>
+    <a href="/contact">Contact</a>
     <a href="/terms">Terms</a>
     <a href="/privacy">Privacy</a>
     <a href="/login">Login</a>
