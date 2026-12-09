@@ -77,6 +77,8 @@ header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 8
 .nav-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
 .pill-btn{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:.84rem;font-weight:700;color:var(--ink);transition:border-color .15s,transform .15s;white-space:nowrap}
 .pill-btn:hover{border-color:var(--blue);transform:translateY(-1px)}
+.pill-btn.is-primary{background:var(--blue);border-color:var(--blue);color:#fff}
+@media(prefers-color-scheme:dark){.pill-btn.is-primary{color:#06122a}}
 @media(max-width:480px){
   .wrap{padding:0 12px}
   .brand{font-size:1rem;gap:7px}
@@ -216,6 +218,7 @@ footer{border-top:1px solid var(--line);padding:26px 16px;color:var(--mute);font
 
     <div class="nav-actions">
       <a href="/feed" class="pill-btn">← Feed</a>
+      <a href="/user/update" class="pill-btn" id="updateNavChip" hidden>✏️ Update</a>
       <a href="/login" class="pill-btn" id="authNavChip">Login</a>
     </div>
   </div>
@@ -281,12 +284,37 @@ footer{border-top:1px solid var(--line);padding:26px 16px;color:var(--mute);font
   try {
     var tok = localStorage.getItem("token");
     var rawU = localStorage.getItem("user");
-    if (tok && rawU && authNavChip) {
-      var uObj = JSON.parse(rawU);
-      var handle = (uObj && (uObj.username || uObj.name)) ? String(uObj.username || uObj.name).trim() : "";
-      if (handle) {
-        authNavChip.textContent = "@" + handle;
-        authNavChip.href = "/profile/" + encodeURIComponent(handle);
+    var uObj = rawU ? JSON.parse(rawU) : null;
+    var dec = null;
+    if (tok && tok.indexOf(".") > -1) {
+      try {
+        var b64 = tok.split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
+        dec = JSON.parse(decodeURIComponent(escape(atob(b64))));
+      } catch (_) {}
+    }
+    var loggedHandle = (uObj && (uObj.username || uObj.name))
+      ? String(uObj.username || uObj.name).trim()
+      : (dec && dec.username ? String(dec.username).trim() : "");
+    var loggedId = (uObj && uObj._id)
+      ? String(uObj._id)
+      : (dec && (dec.UserId || dec.userId || dec._id || dec.id) ? String(dec.UserId || dec.userId || dec._id || dec.id) : "");
+
+    if (tok && loggedHandle && authNavChip) {
+      authNavChip.textContent = "@" + loggedHandle;
+      authNavChip.href = "/profile/" + encodeURIComponent(loggedHandle);
+      var updateNavChip = document.getElementById("updateNavChip");
+      if (updateNavChip) updateNavChip.hidden = false;
+    }
+
+    var initProf = window.__INITIAL_PROFILE_DATA__;
+    if (tok && initProf && initProf.user) {
+      var targetHandle = String(initProf.user.username || "").trim().toLowerCase();
+      var targetId = String(initProf.user.id || "");
+      var isOwner = (loggedHandle && targetHandle && loggedHandle.toLowerCase() === targetHandle) ||
+        (loggedId && targetId && loggedId === targetId);
+      if (isOwner) {
+        var editBtn = document.getElementById("editProfileBtn");
+        if (editBtn) editBtn.hidden = false;
       }
     }
   } catch (_) { }

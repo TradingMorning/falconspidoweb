@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Update Creator Profile | falconspido.com</title>
+<meta name="description" content="Update your profile photo, cover banner, bio, category, website, and social links on falconspido.com.">
+<meta name="robots" content="noindex, nofollow">
+
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48x48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96x96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f7fb;--card:#fff;--ink:#0d2038;--mute:#53647c;--line:#dbe3ee;
+  --blue:#1d4ed8;--blue-d:#173fb0;--sun:#ffc533;--ok:#0b8a5b;--err:#dc2626;--soft:#eaf0f8;
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --bg:#0a1424;--card:#111f36;--ink:#eaf1fb;--mute:#9db0c8;--line:#22344f;
+    --blue:#5b8cff;--blue-d:#82a6ff;--ok:#3ddc97;--err:#f87171;--soft:#182946;
+  }
+}
+*{box-sizing:border-box;margin:0}
+body{font:15.5px/1.55 "Hanken Grotesk",system-ui,sans-serif;background:var(--bg);color:var(--ink);min-height:100dvh;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Bricolage Grotesque","Hanken Grotesk",sans-serif;line-height:1.18;letter-spacing:-.02em}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+[hidden]{display:none!important}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+.shell{max-width:760px;margin:0 auto;padding:24px 16px 64px}
+
+header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:64px;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;font:800 1.2rem "Bricolage Grotesque",sans-serif}
+.brand i{font-style:normal;color:var(--blue)}
+.nav-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pill-btn{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:.84rem;font-weight:700;color:var(--ink);transition:border-color .15s,transform .15s;white-space:nowrap}
+.pill-btn:hover{border-color:var(--blue);transform:translateY(-1px)}
+.pill-btn.is-primary{background:var(--blue);border-color:var(--blue);color:#fff}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 14px 36px rgba(13,32,56,.06)}
+@media(max-width:600px){.card{padding:18px 15px}}
+.head-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.head-row h1{font-size:1.65rem;font-weight:800}
+.head-row p{font-size:.9rem;color:var(--mute);margin-top:3px}
+
+.banner{padding:11px 14px;border-radius:12px;font-size:.88rem;font-weight:600;margin-bottom:16px;display:none}
+.banner.show{display:block}
+.banner.err{background:color-mix(in srgb,var(--err) 14%,transparent);color:var(--err);border:1px solid color-mix(in srgb,var(--err) 35%,transparent)}
+.banner.ok{background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok);border:1px solid color-mix(in srgb,var(--ok) 35%,transparent)}
+
+.cover-box{position:relative;height:140px;border-radius:16px;overflow:hidden;background:linear-gradient(125deg,#1d4ed8 0%,#0d2038 65%,#102a8f 100%);border:1px solid var(--line);margin-bottom:14px}
+.cover-box img{width:100%;height:100%;object-fit:cover;display:block}
+.cover-actions{position:absolute;right:12px;bottom:12px;display:flex;gap:8px;flex-wrap:wrap}
+.glass-btn{padding:6px 12px;border-radius:999px;background:rgba(10,20,36,.78);color:#fff;font-size:.78rem;font-weight:700;border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(8px)}
+
+.av-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.av-preview{width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid var(--line);background:linear-gradient(135deg,#2f6bff,#102a8f);color:#fff;display:grid;place-items:center;font:800 1.9rem "Bricolage Grotesque",sans-serif;flex:none}
+.av-controls{flex:1;min-width:220px;display:flex;flex-direction:column;gap:8px}
+
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:620px){.grid-2{grid-template-columns:1fr}}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.field label{font-size:.82rem;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.input,.select,.textarea{width:100%;padding:10px 13px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:.94rem;transition:border-color .15s}
+.input:focus,.select:focus,.textarea:focus{outline:none;border-color:var(--blue)}
+.textarea{resize:vertical;min-height:92px}
+
+.section-title{font-size:.95rem;font-weight:800;margin:18px 0 10px;padding-top:14px;border-top:1px solid var(--line)}
+.save-row{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+.submit-btn{padding:11px 24px;border-radius:999px;background:var(--blue);color:#fff;font-weight:800;font-size:.95rem;transition:opacity .15s,transform .15s}
+.submit-btn:hover{opacity:.94;transform:translateY(-1px)}
+.submit-btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+
+.auth-gate{text-align:center;padding:36px 20px}
+.auth-gate h2{font-size:1.4rem;margin-bottom:8px}
+.auth-gate p{color:var(--mute);margin-bottom:18px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="/">
+      <svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true">
+        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f6bff"/><stop offset="1" stop-color="#102a8f"/></linearGradient></defs>
+        <rect width="40" height="40" rx="11" fill="url(#g)"/>
+        <path d="M5 31 Q20 24 35 8 Q27 24 12 33Z" fill="#ffc533"/>
+        <text x="9" y="26" font-family="Bricolage Grotesque,Arial,sans-serif" font-weight="800" font-size="18" fill="#fff">FS</text>
+      </svg>
+      <span>falconspido<i>.com</i></span>
+    </a>
+    <div class="nav-actions">
+      <a href="/feed" class="pill-btn">← Feed</a>
+      <a href="/feed" class="pill-btn" id="viewProfileNav" hidden>My Profile</a>
+    </div>
+  </div>
+</header>
+
+<main class="shell">
+  <div class="card">
+    <div id="authGate" class="auth-gate" hidden>
+      <h2>Sign in to update your creator profile</h2>
+      <p>Update your profile photo, cover banner, bio, category, website, and social links.</p>
+      <a href="/login?redirect=/user/update" class="pill-btn is-primary">Login to Continue →</a>
+    </div>
+
+    <div id="editorWrap" hidden>
+      <div class="head-row">
+        <div>
+          <h1>Update Profile</h1>
+          <p>Keep your avatar, bio, category, and links accurate to build creator &amp; search trust.</p>
+        </div>
+        <a href="/feed" id="backToProfileBtn" class="pill-btn">View Live Profile ↗</a>
+      </div>
+
+      <div id="errBanner" class="banner err" role="alert"></div>
+      <div id="okBanner" class="banner ok" role="status"></div>
+
+      <form id="updateForm" novalidate>
+        <div class="cover-box" id="coverPreviewBox">
+          <img id="coverPreviewImg" alt="Cover preview" hidden>
+          <div class="cover-actions">
+            <label class="glass-btn" style="cursor:pointer;">
+              <span id="coverUploadLabel">Upload Cover</span>
+              <input type="file" id="coverFileInput" accept="image/*" hidden>
+            </label>
+          </div>
+        </div>
+
+        <div class="av-row">
+          <div id="avatarFallback" class="av-preview">F</div>
+          <img id="avatarPreviewImg" class="av-preview" alt="Profile avatar preview" hidden>
+          <div class="av-controls">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <label class="pill-btn" style="cursor:pointer;">
+                <span id="avatarUploadLabel">📷 Upload Profile Photo</span>
+                <input type="file" id="avatarFileInput" accept="image/*" hidden>
+              </label>
+            </div>
+            <input type="url" id="profilePictureInput" class="input" placeholder="Or paste profile photo URL (https://...)">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="coverImageInput">Cover Banner URL (Optional)</label>
+          <input type="url" id="coverImageInput" class="input" placeholder="https://...">
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="nameInput">Display Name *</label>
+            <input type="text" id="nameInput" class="input" required placeholder="Your full name or brand name">
+          </div>
+          <div class="field">
+            <label for="usernameInput">Username *</label>
+            <input type="text" id="usernameInput" class="input" required placeholder="username">
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="categoryInput">Creator Category</label>
+            <select id="categoryInput" class="select"></select>
+          </div>
+          <div class="field">
+            <label for="accountTypeInput">Account Type</label>
+            <select id="accountTypeInput" class="select">
+              <option value="creator">Creator</option>
+              <option value="brand">Brand / Publication</option>
+              <option value="viewer">Community Member</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="taglineInput">Tagline / Specialty</label>
+          <input type="text" id="taglineInput" class="input" placeholder="e.g. Tech Creator, Startup Analyst & Video Producer">
+        </div>
+
+        <div class="field">
+          <label for="bioInput">Creator Bio</label>
+          <textarea id="bioInput" class="textarea" placeholder="Tell readers, creators, and Google who you are and what you share..."></textarea>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="locationInput">Location</label>
+            <input type="text" id="locationInput" class="input" placeholder="e.g. New Delhi, India">
+          </div>
+          <div class="field">
+            <label for="websiteInput">Website</label>
+            <input type="url" id="websiteInput" class="input" placeholder="https://falconspido.com">
+          </div>
+        </div>
+
+        <div class="section-title">Social Links (E-E-A-T &amp; Verification)</div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="youtubeInput">YouTube</label>
+            <input type="text" id="youtubeInput" class="input" placeholder="@handle or https://youtube.com/@...">
+          </div>
+          <div class="field">
+            <label for="instagramInput">Instagram</label>
+            <input type="text" id="instagramInput" class="input" placeholder="@handle or https://instagram.com/...">
+          </div>
+          <div class="field">
+            <label for="twitterInput">X / Twitter</label>
+            <input type="text" id="twitterInput" class="input" placeholder="@handle or https://x.com/...">
+          </div>
+          <div class="field">
+            <label for="linkedinInput">LinkedIn</label>
+            <input type="text" id="linkedinInput" class="input" placeholder="username or https://linkedin.com/in/...">
+          </div>
+        </div>
+        <div class="field">
+          <label for="githubInput">GitHub</label>
+          <input type="text" id="githubInput" class="input" placeholder="username or https://github.com/...">
+        </div>
+
+        <div class="save-row">
+          <a href="/feed" id="cancelBtn" class="pill-btn">Cancel</a>
+          <button type="submit" id="saveBtn" class="submit-btn">Save Profile Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  var params = new URLSearchParams(window.location.search);
+  var queryApi = (params.get("api") || "").trim();
+  var API_BASE = (queryApi || (params.get("local") === "1" ? "http://localhost:4000" : "https://backend-k-web.vercel.app")).replace(/\/+$/, "");
+
+  var CATEGORIES = [
+    "General", "Entertainment", "Technology", "AI & Automation", "Coding & Dev",
+    "Startups & Business", "Finance & Investing", "Stock Market", "Crypto & Web3",
+    "Education & Career", "Job Updates", "Trending News", "Viral News",
+    "News & Current Affairs", "Cricket", "Sports", "Cinema & Movies", "Movie News",
+    "TV Shows", "Reality Shows", "Celebrity News", "Written Updates",
+    "Comedy & Memes", "Gaming & Esports", "Music & Audio", "Lifestyle & Travel",
+    "Food & Cooking", "Health & Fitness", "Science & Space", "Automobiles & EV",
+    "Fashion & Beauty", "Photography & Art", "Books & Writing", "History & Facts",
+    "Spirituality & Culture", "Astrology", "Real Estate"
+  ];
+
+  var authGate = document.getElementById("authGate");
+  var editorWrap = document.getElementById("editorWrap");
+  var errEl = document.getElementById("errBanner");
+  var okEl = document.getElementById("okBanner");
+  var form = document.getElementById("updateForm");
+  var saveBtn = document.getElementById("saveBtn");
+
+  var nameInput = document.getElementById("nameInput");
+  var usernameInput = document.getElementById("usernameInput");
+  var categoryInput = document.getElementById("categoryInput");
+  var accountTypeInput = document.getElementById("accountTypeInput");
+  var taglineInput = document.getElementById("taglineInput");
+  var bioInput = document.getElementById("bioInput");
+  var locationInput = document.getElementById("locationInput");
+  var websiteInput = document.getElementById("websiteInput");
+  var profilePictureInput = document.getElementById("profilePictureInput");
+  var coverImageInput = document.getElementById("coverImageInput");
+  var youtubeInput = document.getElementById("youtubeInput");
+  var instagramInput = document.getElementById("instagramInput");
+  var twitterInput = document.getElementById("twitterInput");
+  var linkedinInput = document.getElementById("linkedinInput");
+  var githubInput = document.getElementById("githubInput");
+
+  var avatarPreviewImg = document.getElementById("avatarPreviewImg");
+  var avatarFallback = document.getElementById("avatarFallback");
+  var coverPreviewImg = document.getElementById("coverPreviewImg");
+  var avatarFileInput = document.getElementById("avatarFileInput");
+  var coverFileInput = document.getElementById("coverFileInput");
+  var avatarUploadLabel = document.getElementById("avatarUploadLabel");
+  var coverUploadLabel = document.getElementById("coverUploadLabel");
+  var viewProfileNav = document.getElementById("viewProfileNav");
+  var backToProfileBtn = document.getElementById("backToProfileBtn");
+  var cancelBtn = document.getElementById("cancelBtn");
+
+  CATEGORIES.forEach(function (c) {
+    var opt = document.createElement("option");
+    opt.value = c;
+    opt.textContent = c;
+    categoryInput.appendChild(opt);
+  });
+
+  function decodeJwt(tok) {
+    try {
+      var parts = String(tok || "").split(".");
+      if (parts.length < 2) return null;
+      var b64 = parts[1].replace(/-/g, "+").replace(/_/g, "/");
+      return JSON.parse(decodeURIComponent(escape(atob(b64))));
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function showErr(msg) {
+    errEl.textContent = msg;
+    errEl.classList.add("show");
+    okEl.classList.remove("show");
+  }
+
+  function showOk(msg) {
+    okEl.textContent = msg;
+    okEl.classList.add("show");
+    errEl.classList.remove("show");
+  }
+
+  function syncMediaPreviews() {
+    var pic = (profilePictureInput.value || "").trim();
+    if (pic && pic !== "/Fondpeace.jpg") {
+      avatarPreviewImg.src = pic;
+      avatarPreviewImg.hidden = false;
+      avatarFallback.hidden = true;
+    } else {
+      avatarPreviewImg.hidden = true;
+      avatarFallback.hidden = false;
+      avatarFallback.textContent = (usernameInput.value || nameInput.value || "F").slice(0, 1).toUpperCase();
+    }
+    var cov = (coverImageInput.value || "").trim();
+    if (cov) {
+      coverPreviewImg.src = cov;
+      coverPreviewImg.hidden = false;
+    } else {
+      coverPreviewImg.hidden = true;
+    }
+  }
+
+  function setProfileLinks(uname) {
+    if (!uname) return;
+    var url = "/profile/" + encodeURIComponent(uname);
+    viewProfileNav.href = url;
+    viewProfileNav.hidden = false;
+    backToProfileBtn.href = url;
+    cancelBtn.href = url;
+  }
+
+  function populateUser(u) {
+    if (!u) return;
+    var pic = u.profilePicture || u.profilePic || u.avatar || "";
+    if (pic === "/Fondpeace.jpg") pic = "";
+    nameInput.value = u.name || u.username || "";
+    usernameInput.value = u.username || "";
+    var cat = u.category || "General";
+    if (!CATEGORIES.includes(cat)) {
+      var extraOpt = document.createElement("option");
+      extraOpt.value = cat;
+      extraOpt.textContent = cat;
+      categoryInput.appendChild(extraOpt);
+    }
+    categoryInput.value = cat;
+    accountTypeInput.value = ["viewer", "creator", "brand"].includes(u.accountType) ? u.accountType : "creator";
+    taglineInput.value = u.tagline || "";
+    bioInput.value = (u.bio && u.bio !== "Add About You") ? u.bio : "";
+    locationInput.value = u.location || u.city || "";
+    websiteInput.value = u.website || "";
+    profilePictureInput.value = pic;
+    coverImageInput.value = u.coverImage || "";
+    var sl = u.socialLinks || {};
+    youtubeInput.value = sl.youtube || "";
+    instagramInput.value = sl.instagram || "";
+    twitterInput.value = sl.twitter || "";
+    linkedinInput.value = sl.linkedin || "";
+    githubInput.value = sl.github || "";
+    setProfileLinks(u.username || "");
+    syncMediaPreviews();
+  }
+
+  var token = "";
+  try {
+    token = localStorage.getItem("token") || "";
+  } catch (_) {}
+
+  var decoded = token ? decodeJwt(token) : null;
+  if (!token || !decoded || (decoded.exp && decoded.exp * 1000 < Date.now())) {
+    if (decoded && decoded.exp && decoded.exp * 1000 < Date.now()) {
+      try { localStorage.removeItem("token"); } catch (_) {}
+    }
+    authGate.hidden = false;
+    return;
+  }
+
+  editorWrap.hidden = false;
+  try {
+    var cached = JSON.parse(localStorage.getItem("user") || "null");
+    if (cached) populateUser(cached);
+  } catch (_) {}
+  if (decoded.username) setProfileLinks(decoded.username);
+
+  fetch(API_BASE + "/user/me", {
+    headers: { "x-auth-token": token, "Authorization": "Bearer " + token }
+  })
+    .then(function (r) { return r.json(); })
+    .then(function (data) {
+      if (data && data.success && data.user) {
+        populateUser(data.user);
+        try { localStorage.setItem("user", JSON.stringify(data.user)); } catch (_) {}
+      }
+    })
+    .catch(function () {});
+
+  profilePictureInput.addEventListener("input", syncMediaPreviews);
+  coverImageInput.addEventListener("input", syncMediaPreviews);
+  nameInput.addEventListener("input", syncMediaPreviews);
+  usernameInput.addEventListener("input", syncMediaPreviews);
+
+  function compressImage(file, maxW) {
+    return new Promise(function (resolve) {
+      if (!file || !file.type || file.type.indexOf("image/") !== 0) return resolve(file);
+      var img = new Image();
+      var url = URL.createObjectURL(file);
+      img.onload = function () {
+        URL.revokeObjectURL(url);
+        var w = img.width, h = img.height;
+        if (w > maxW) {
+          h = Math.round((h * maxW) / w);
+          w = maxW;
+        }
+        var c = document.createElement("canvas");
+        c.width = w;
+        c.height = h;
+        c.getContext("2d").drawImage(img, 0, 0, w, h);
+        c.toBlob(function (blob) {
+          if (!blob || blob.size >= file.size) return resolve(file);
+          resolve(new File([blob], file.name.replace(/\.[^/.]+$/, ".jpg"), { type: "image/jpeg" }));
+        }, "image/jpeg", 0.85);
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); resolve(file); };
+      img.src = url;
+    });
+  }
+
+  async function uploadImageFile(file, kind) {
+    if (!file) return;
+    var labelEl = kind === "avatar" ? avatarUploadLabel : coverUploadLabel;
+    var orig = labelEl.textContent;
+    labelEl.textContent = "Uploading…";
+    try {
+      var compressed = await compressImage(file, kind === "cover" ? 1600 : 800);
+      var presRes = await fetch(API_BASE + "/demo/presign-image", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-auth-token": token,
+          "Authorization": "Bearer " + token
+        },
+        body: JSON.stringify({
+          filename: compressed.name || (kind + "-" + Date.now() + ".jpg"),
+          contentType: compressed.type || "image/jpeg",
+          fileSize: compressed.size
+        })
+      });
+      var urlData = await presRes.json();
+      if (!presRes.ok || !urlData.url) throw new Error(urlData.message || "Could not sign image upload");
+
+      var putRes = await fetch(urlData.url, {
+        method: "PUT",
+        headers: { "Content-Type": compressed.type || "image/jpeg" },
+        body: compressed
+      });
+      if (!putRes.ok) throw new Error("Image storage upload failed");
+
+      if (kind === "avatar") {
+        profilePictureInput.value = urlData.publicUrl;
+      } else {
+        coverImageInput.value = urlData.publicUrl;
+      }
+      syncMediaPreviews();
+      showOk((kind === "avatar" ? "Profile photo" : "Cover banner") + " uploaded — click Save Profile Changes!");
+    } catch (err) {
+      showErr(err.message || "Upload failed");
+    } finally {
+      labelEl.textContent = orig;
+    }
+  }
+
+  avatarFileInput.addEventListener("change", function () {
+    if (avatarFileInput.files && avatarFileInput.files[0]) {
+      uploadImageFile(avatarFileInput.files[0], "avatar");
+    }
+    avatarFileInput.value = "";
+  });
+
+  coverFileInput.addEventListener("change", function () {
+    if (coverFileInput.files && coverFileInput.files[0]) {
+      uploadImageFile(coverFileInput.files[0], "cover");
+    }
+    coverFileInput.value = "";
+  });
+
+  form.addEventListener("submit", async function (e) {
+    e.preventDefault();
+    var cleanName = nameInput.value.trim();
+    var cleanUsername = usernameInput.value.trim().replace(/^@+/, "");
+    if (!cleanName) return showErr("Display Name cannot be empty.");
+    if (!/^[a-zA-Z0-9._]{3,30}$/.test(cleanUsername)) {
+      return showErr("Username must be 3-30 characters (letters, numbers, underscores, or dots).");
+    }
+
+    saveBtn.disabled = true;
+    saveBtn.textContent = "Saving…";
+
+    try {
+      var payload = {
+        name: cleanName,
+        username: cleanUsername,
+        category: categoryInput.value || "General",
+        accountType: accountTypeInput.value || "creator",
+        tagline: taglineInput.value.trim(),
+        bio: bioInput.value.trim(),
+        location: locationInput.value.trim(),
+        website: websiteInput.value.trim(),
+        profilePicture: profilePictureInput.value.trim(),
+        coverImage: coverImageInput.value.trim(),
+        socialLinks: {
+          youtube: youtubeInput.value.trim(),
+          instagram: instagramInput.value.trim(),
+          twitter: twitterInput.value.trim(),
+          linkedin: linkedinInput.value.trim(),
+          github: githubInput.value.trim()
+        }
+      };
+
+      var res = await fetch(API_BASE + "/user/profile/update", {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+          "x-auth-token": token,
+          "Authorization": "Bearer " + token
+        },
+        body: JSON.stringify(payload)
+      });
+      var data = await res.json().catch(function () { return {}; });
+      if (!res.ok) {
+        throw new Error(data.message || "Profile update failed");
+      }
+
+      if (data.token) {
+        token = data.token;
+        try { localStorage.setItem("token", data.token); } catch (_) {}
+      }
+      if (data.user) {
+        try { localStorage.setItem("user", JSON.stringify(data.user)); } catch (_) {}
+      }
+
+      showOk("Profile updated successfully! Opening your live profile…");
+      var finalHandle = (data.user && data.user.username) ? data.user.username : cleanUsername;
+      setTimeout(function () {
+        window.location.href = "/profile/" + encodeURIComponent(finalHandle) + "?updated=1";
+      }, 600);
+    } catch (err) {
+      showErr(err.message || "Could not update profile right now.");
+    } finally {
+      saveBtn.disabled = false;
+      saveBtn.textContent = "Save Profile Changes";
+    }
+  });
+})();
+</script>
+</body>
+</html>

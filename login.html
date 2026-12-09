@@ -218,10 +218,12 @@ footer{border-top:1px solid var(--line);padding:20px 16px;text-align:center;colo
         localStorage.setItem("user", JSON.stringify(userObj));
       }
 
-      okEl.textContent = "Logged in successfully! Redirecting to feed…";
+      okEl.textContent = "Logged in successfully! Redirecting…";
       okEl.classList.add("show");
       setTimeout(function () {
-        window.location.href = "/feed";
+        var redir = params.get("redirect") || "";
+        var nextUrl = (redir.charAt(0) === "/" && redir.indexOf("//") !== 0) ? redir : "/feed";
+        window.location.href = nextUrl;
       }, 650);
     } catch (err) {
       errEl.textContent = err.message || "Unable to sign in right now.";
