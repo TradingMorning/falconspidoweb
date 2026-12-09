@@ -780,9 +780,42 @@ header{position:sticky;top:0;z-index:40;background:rgba(244,247,251,.92);backdro
     });
   }
 
+  async function putToR2(signedUrl, body, contentType) {
+    var isLocal = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
+    if (!isLocal) {
+      try {
+        var directRes = await fetch(signedUrl, {
+          method: "PUT",
+          headers: { "Content-Type": contentType },
+          body: body
+        });
+        if (!directRes.ok) throw new Error("Cloud storage returned status " + directRes.status);
+        return;
+      } catch (directErr) {
+        if (body && body.size > 4.2 * 1024 * 1024) {
+          throw directErr;
+        }
+      }
+    }
+    var proxyRes = await fetch("/api/r2-proxy", {
+      method: "PUT",
+      headers: {
+        "Content-Type": contentType,
+        "x-r2-signed-url": signedUrl
+      },
+      body: body
+    });
+    if (!proxyRes.ok) {
+      var errBody = await proxyRes.json().catch(function () { return {}; });
+      throw new Error(errBody.error || "Image storage upload failed (" + proxyRes.status + ")");
+    }
+  }
+
   async function uploadImageFile(file, kind) {
     if (!file) return;
-    if (!file.type || file.type.indexOf("image/") !== 0) {
+    var fType = (file.type || "").toLowerCase();
+    var isImgExt = /\.(png|jpe?g|webp|gif|bmp|svg)$/i.test(file.name || "");
+    if (fType.indexOf("image/") !== 0 && !isImgExt) {
       return showErr("Please choose or drop a valid image file (JPG, PNG, WebP).");
     }
     var labelEl = kind === "avatar" ? avatarUploadLabel : coverUploadLabel;
@@ -792,30 +825,30 @@ header{position:sticky;top:0;z-index:40;background:rgba(244,247,251,.92);backdro
 
     try {
       var compressed = await compressImage(file, kind === "cover" ? 1600 : 800);
-      var presRes = await fetch(API_BASE + "/demo/presign-image", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "x-auth-token": token,
-          "Authorization": "Bearer " + token
-        },
-        body: JSON.stringify({
-          filename: compressed.name || (kind + "-" + Date.now() + ".jpg"),
-          contentType: compressed.type || "image/jpeg",
-          fileSize: compressed.size
-        })
-      });
+      var presRes;
+      try {
+        presRes = await fetch(API_BASE + "/demo/presign-image", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "x-auth-token": token,
+            "Authorization": "Bearer " + token
+          },
+          body: JSON.stringify({
+            filename: compressed.name || (kind + "-" + Date.now() + ".jpg"),
+            contentType: compressed.type || "image/jpeg",
+            fileSize: compressed.size
+          })
+        });
+      } catch (_) {
+        throw new Error("Could not reach upload server (" + API_BASE + "). Check internet or ?local=1.");
+      }
       var urlData = await presRes.json().catch(function () { return {}; });
       if (!presRes.ok || !urlData.url) {
         throw new Error(urlData.error || urlData.message || "Could not sign image upload");
       }
 
-      var putRes = await fetch(urlData.url, {
-        method: "PUT",
-        headers: { "Content-Type": compressed.type || "image/jpeg" },
-        body: compressed
-      });
-      if (!putRes.ok) throw new Error("Image storage upload failed");
+      await putToR2(urlData.url, compressed, compressed.type || "image/jpeg");
 
       if (kind === "avatar") {
         profilePictureInput.value = urlData.publicUrl;
@@ -834,6 +867,28 @@ header{position:sticky;top:0;z-index:40;background:rgba(244,247,251,.92);backdro
     }
   }
 
+  function handleDropTransfer(dataTransfer, kind) {
+    if (!dataTransfer) return;
+    if (dataTransfer.files && dataTransfer.files[0]) {
+      uploadImageFile(dataTransfer.files[0], kind);
+      return;
+    }
+    var uri = (dataTransfer.getData("text/uri-list") || dataTransfer.getData("text/plain") || "").trim();
+    if (/^https?:\/\/\S+/i.test(uri)) {
+      if (kind === "avatar") {
+        profilePictureInput.value = uri;
+        explicitlyRemovedAvatar = false;
+      } else {
+        coverImageInput.value = uri;
+        explicitlyRemovedCover = false;
+      }
+      syncMediaPreviews();
+      showOk("Applied dropped image URL — click Save Profile Changes!");
+      return;
+    }
+    showErr("Please drop a local image file (JPG, PNG, WebP) from your computer.");
+  }
+
   // Click & Drag-and-drop on Cover Banner
   coverPreviewBox.addEventListener("dragover", function (e) {
     e.preventDefault();
@@ -850,9 +905,7 @@ header{position:sticky;top:0;z-index:40;background:rgba(244,247,251,.92);backdro
     e.preventDefault();
     coverPreviewBox.classList.remove("dragover");
     coverDropOverlay.hidden = true;
-    if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
-      uploadImageFile(e.dataTransfer.files[0], "cover");
-    }
+    handleDropTransfer(e.dataTransfer, "cover");
   });
 
   // Click & Drag-and-drop on Avatar Circle
@@ -867,9 +920,7 @@ header{position:sticky;top:0;z-index:40;background:rgba(244,247,251,.92);backdro
   avatarDropZone.addEventListener("drop", function (e) {
     e.preventDefault();
     avatarDropZone.classList.remove("dragover");
-    if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
-      uploadImageFile(e.dataTransfer.files[0], "avatar");
-    }
+    handleDropTransfer(e.dataTransfer, "avatar");
   });
 
   avatarFileInput.addEventListener("change", function () {

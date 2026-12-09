@@ -563,7 +563,6 @@ header{
   var MAX_IMAGE_BYTES = 15 * 1024 * 1024;
   var MAX_VIDEO_BYTES = 25 * 1024 * 1024;
   var MAX_VIDEO_SECONDS = 90;
-  var ADULT_SPAM_BLOCKLIST = /(xhamster|desihub|missav|blacked\.com|hotwebhd|xnxx|xvideos|pornhub|onlyfans|brazzers|redtube|youporn|sex\s*video|mms\s*sex|viral\s*mms|viral\s*link|telegram\s*link|full\s*video\s*download|bf\s*video|\bchudai\b|\bchudwa\w*|\bchut\b|\blund\b|\bgaand\b|\brandi\b|panty\s*viral|sex\s*racket|\bhaving\s+sex\b(?!\s+education)|nude\s*video|hot\s*hd\s*porn|\bporn\b|\bxxx\b|\b18\+\b)/i;
 
   var errBanner = document.getElementById("errBanner");
   var okBanner = document.getElementById("okBanner");
@@ -1067,12 +1066,30 @@ header{
         throw new Error(urlData.error || urlData.message || "Avatar upload failed");
       }
 
-      var putRes = await fetch(urlData.url, {
-        method: "PUT",
-        headers: { "Content-Type": compressed.type || "image/jpeg" },
-        body: compressed
-      });
-      if (!putRes.ok) throw new Error("Cloud storage upload failed");
+      var putOk = false;
+      var isLocalHost = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
+      if (!isLocalHost) {
+        try {
+          var putRes = await fetch(urlData.url, {
+            method: "PUT",
+            headers: { "Content-Type": compressed.type || "image/jpeg" },
+            body: compressed
+          });
+          if (!putRes.ok) throw new Error("Cloud storage upload failed");
+          putOk = true;
+        } catch (_) {}
+      }
+      if (!putOk) {
+        var proxyRes = await fetch("/api/r2-proxy", {
+          method: "PUT",
+          headers: {
+            "Content-Type": compressed.type || "image/jpeg",
+            "x-r2-signed-url": urlData.url
+          },
+          body: compressed
+        });
+        if (!proxyRes.ok) throw new Error("Cloud storage upload failed (" + proxyRes.status + ")");
+      }
 
       qePendingAvatarUrl = urlData.publicUrl;
       sideAvatarImg.src = urlData.publicUrl;
@@ -1408,11 +1425,13 @@ header{
     });
   }
 
-  function putWithProgress(signedUrl, body, contentType, onProgress) {
+  function sendXhrPut(url, body, headersObj, onProgress) {
     return new Promise(function (resolve, reject) {
       var xhr = new XMLHttpRequest();
-      xhr.open("PUT", signedUrl, true);
-      if (contentType) xhr.setRequestHeader("Content-Type", contentType);
+      xhr.open("PUT", url, true);
+      Object.keys(headersObj || {}).forEach(function (k) {
+        if (headersObj[k]) xhr.setRequestHeader(k, headersObj[k]);
+      });
       xhr.upload.onprogress = function (ev) {
         if (ev.lengthComputable && onProgress) {
           onProgress(ev.loaded / ev.total);
@@ -1422,9 +1441,25 @@ header{
         if (xhr.status >= 200 && xhr.status < 300) resolve();
         else reject(new Error("Cloud upload returned status " + xhr.status));
       };
-      xhr.onerror = function () { reject(new Error("Network error during file upload")); };
+      xhr.onerror = function () { reject(new Error("NETWORK_CORS_ERROR")); };
       xhr.send(body);
     });
+  }
+
+  async function putWithProgress(signedUrl, body, contentType, onProgress) {
+    var mime = contentType || "application/octet-stream";
+    var isLocalHost = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
+    if (isLocalHost) {
+      return sendXhrPut("/api/r2-proxy", body, { "Content-Type": mime, "x-r2-signed-url": signedUrl }, onProgress);
+    }
+    try {
+      return await sendXhrPut(signedUrl, body, { "Content-Type": mime }, onProgress);
+    } catch (err) {
+      if (err && err.message === "NETWORK_CORS_ERROR" && (!body || body.size <= 4.2 * 1024 * 1024)) {
+        return sendXhrPut("/api/r2-proxy", body, { "Content-Type": mime, "x-r2-signed-url": signedUrl }, onProgress);
+      }
+      throw new Error(err && err.message === "NETWORK_CORS_ERROR" ? "Network error during file upload" : (err && err.message) || "Upload failed");
+    }
   }
 
   function buildTagsList(caption, explicitInput) {
@@ -1526,11 +1561,6 @@ header{
     if (!caption) {
       showErr("Please add a title or caption for your post.");
       captionInput.focus();
-      return;
-    }
-
-    if (ADULT_SPAM_BLOCKLIST.test(caption + " " + tagsInput.value)) {
-      showErr("Explicit adult or spam link content is not allowed on falconspido.com.");
       return;
     }
 
