@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Upload Photo or Video | falconspido.com</title>
-<meta name="description" content="Share photos and short videos with the falconspido.com community. Manage your creator profile, pick a category, and publish directly.">
+<meta name="description" content="Share photos and short videos with the falconspido.com community. Auto-extract hashtags, detect location, manage your creator profile, and publish directly.">
 <meta name="robots" content="noindex, follow">
 
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -36,7 +36,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 :focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 
 .wrap{max-width:1040px;margin:0 auto;padding:0 16px}
-.shell{max-width:980px;margin:0 auto;padding:24px 16px 64px}
+.shell{max-width:1000px;margin:0 auto;padding:24px 16px 64px}
 
 header{
   position:sticky;top:0;z-index:40;
@@ -57,14 +57,15 @@ header{
 .pill-btn{
   display:inline-flex;align-items:center;gap:6px;
   background:var(--card);border:1px solid var(--line);border-radius:999px;
-  padding:7px 14px;font-size:.85rem;font-weight:700;color:var(--ink);
+  padding:7px 14px;font-size:.84rem;font-weight:700;color:var(--ink);
   transition:border-color .15s,background .15s,transform .15s;white-space:nowrap;
 }
-.pill-btn:hover{border-color:var(--blue);transform:translateY(-1px)}
+.pill-btn:hover:not(:disabled){border-color:var(--blue);transform:translateY(-1px)}
+.pill-btn:disabled{opacity:.6;cursor:not-allowed;transform:none}
 .pill-btn.is-primary{background:var(--blue);border-color:var(--blue);color:#fff}
-.pill-btn.is-primary:hover{background:var(--blue-d);border-color:var(--blue-d)}
+.pill-btn.is-primary:hover:not(:disabled){background:var(--blue-d);border-color:var(--blue-d)}
 .pill-btn.is-soft{background:var(--soft);border-color:transparent;color:var(--blue)}
-.pill-btn.is-soft:hover{background:#dfe8f7;border-color:transparent}
+.pill-btn.is-soft:hover:not(:disabled){background:#dfe8f7;border-color:transparent}
 
 .page-head{margin-bottom:20px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .page-head h1{font-size:clamp(1.5rem,3vw,1.95rem);color:var(--ink)}
@@ -77,8 +78,8 @@ header{
 .quota-dot{width:8px;height:8px;border-radius:50%;background:var(--ok);flex:none}
 .quota-dot.warn{background:#d97706}
 
-.layout{display:grid;grid-template-columns:1fr 330px;gap:20px;align-items:start}
-@media(max-width:860px){.layout{grid-template-columns:1fr}}
+.layout{display:grid;grid-template-columns:1fr 345px;gap:20px;align-items:start}
+@media(max-width:880px){.layout{grid-template-columns:1fr}}
 
 .card{
   background:var(--card);border:1px solid var(--line);
@@ -93,7 +94,6 @@ header{
 .banner.err{background:#fef2f2;border:1px solid #fecaca;color:var(--err)}
 .banner.ok{background:#ecfdf5;border:1px solid #a7f3d0;color:var(--ok)}
 
-/* Guest soft prompt — visible without forced redirect */
 .guest-card{
   background:linear-gradient(135deg,#eef4ff,#f8fafd);
   border:1px solid #cfe0fc;border-radius:16px;padding:18px 20px;
@@ -150,9 +150,37 @@ header{
   transition:border-color .15s,background .15s;
 }
 .input:focus,.select:focus,.textarea:focus{outline:none;border-color:var(--blue);background:var(--card)}
-.textarea{resize:vertical;min-height:110px}
+.textarea{resize:vertical;min-height:118px}
+.input-row{display:flex;gap:8px;align-items:center}
+.input-row .input{flex:1}
 .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media(max-width:600px){.grid-2{grid-template-columns:1fr}}
+
+/* Live auto-extracted hashtags row */
+.tags-preview{
+  display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:4px;
+}
+.tags-preview-label{font-size:.76rem;font-weight:700;color:var(--mute)}
+.tag-chip{
+  display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;
+  background:#eef4ff;border:1px solid #cfe0fc;color:var(--blue);font-size:.77rem;font-weight:700;
+}
+
+/* Auto-detected Link Preview Card */
+.link-prev-card{
+  display:flex;align-items:center;gap:12px;padding:11px 13px;margin-bottom:15px;
+  border-radius:14px;background:var(--surface);border:1px solid #cfe0fc;position:relative;
+}
+.link-prev-thumb{width:56px;height:56px;border-radius:10px;object-fit:cover;flex:none;background:#e2eaf6}
+.link-prev-body{min-width:0;flex:1}
+.link-prev-dom{font-size:.73rem;font-weight:800;color:var(--blue);text-transform:uppercase;letter-spacing:.03em}
+.link-prev-title{font-size:.88rem;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.link-prev-desc{font-size:.78rem;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.link-prev-close{
+  padding:4px 9px;border-radius:999px;background:var(--card);border:1px solid var(--line);
+  font-size:.76rem;font-weight:700;color:var(--mute);flex:none;
+}
+.link-prev-close:hover{color:var(--err);border-color:#fecaca}
 
 .niche-helper{
   display:inline-flex;align-items:center;gap:5px;font-size:.78rem;font-weight:700;
@@ -176,7 +204,6 @@ header{
 .publish-btn:hover:not(:disabled){background:var(--blue-d);transform:translateY(-1px)}
 .publish-btn:disabled{opacity:.55;cursor:not-allowed;box-shadow:none;transform:none}
 
-/* Published result card */
 .success-box{
   margin-top:16px;padding:18px;border-radius:16px;
   background:#ecfdf5;border:1px solid #a7f3d0;
@@ -185,18 +212,45 @@ header{
 .success-box p{font-size:.88rem;color:#047857;margin-bottom:12px}
 .success-acts{display:flex;gap:8px;flex-wrap:wrap}
 
-/* Creator Sidebar */
-.creator-card-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
-.avatar{
-  width:52px;height:52px;border-radius:50%;overflow:hidden;flex:none;
-  background:linear-gradient(135deg,#2f6bff,#102a8f);color:#fff;
-  display:grid;place-items:center;font:800 1.25rem "Bricolage Grotesque",sans-serif;
-  border:2px solid var(--card);box-shadow:0 4px 12px rgba(13,32,56,.12);
+/* Session Recent Published Tray */
+.recent-tray{
+  margin-top:18px;padding-top:16px;border-top:1px solid var(--line);
 }
-.avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.recent-tray h3{font-size:.95rem;margin-bottom:10px;color:var(--ink)}
+.recent-list{display:grid;gap:9px}
+.recent-item{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  padding:10px 12px;border-radius:12px;background:var(--surface);border:1px solid var(--line);
+}
+.recent-left{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+.recent-thumb{width:42px;height:42px;border-radius:8px;object-fit:cover;background:#e2eaf6;flex:none}
+.recent-meta{min-width:0;flex:1}
+.recent-title{font-size:.86rem;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.recent-sub{font-size:.75rem;color:var(--mute);font-weight:600}
+.recent-acts{display:flex;gap:6px;flex-wrap:wrap}
+.recent-acts .pill-btn{padding:4px 10px;font-size:.76rem}
+
+/* Creator Sidebar */
+.creator-card-head{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.avatar-drop{
+  position:relative;width:58px;height:58px;border-radius:50%;overflow:hidden;flex:none;cursor:pointer;
+  background:linear-gradient(135deg,#2f6bff,#102a8f);color:#fff;
+  display:grid;place-items:center;font:800 1.28rem "Bricolage Grotesque",sans-serif;
+  border:2px solid var(--card);box-shadow:0 4px 12px rgba(13,32,56,.12);
+  transition:box-shadow .15s,transform .15s;
+}
+.avatar-drop.dragover{box-shadow:0 0 0 3px var(--blue);transform:scale(1.05)}
+.avatar-drop img{width:100%;height:100%;object-fit:cover;display:block}
+.avatar-drop-cap{
+  position:absolute;inset:0;background:rgba(13,32,56,.62);color:#fff;
+  font-size:.66rem;font-weight:800;display:flex;align-items:center;justify-content:center;
+  opacity:0;transition:opacity .15s;text-align:center;
+}
+.avatar-drop:hover .avatar-drop-cap,.avatar-drop.dragover .avatar-drop-cap{opacity:1}
 .creator-meta{min-width:0;flex:1}
 .creator-name{font-weight:800;font-size:1.02rem;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .creator-handle{font-size:.84rem;color:var(--mute);font-weight:600}
+.creator-tagline{font-size:.82rem;color:var(--ink);font-weight:600;margin-bottom:8px}
 
 .creator-badges{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
 .cat-badge{
@@ -207,7 +261,7 @@ header{
   display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;
   background:var(--surface);border:1px solid var(--line);color:var(--mute);font-size:.77rem;font-weight:600;
 }
-.creator-bio{font-size:.88rem;color:var(--mute);margin-bottom:12px;white-space:pre-line;word-break:break-word}
+.creator-bio{font-size:.87rem;color:var(--mute);margin-bottom:10px;white-space:pre-line;word-break:break-word}
 .creator-web{display:inline-block;font-size:.82rem;font-weight:700;color:var(--blue);margin-bottom:12px;word-break:break-all}
 .creator-web:hover{text-decoration:underline}
 
@@ -217,7 +271,8 @@ header{
 .quick-edit{
   margin-top:14px;padding-top:14px;border-top:1px solid var(--line);
 }
-.quick-edit h3{font-size:.94rem;margin-bottom:10px;color:var(--ink)}
+.quick-edit-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.quick-edit h3{font-size:.94rem;color:var(--ink)}
 .quick-edit .field{margin-bottom:10px}
 .quick-edit .input,.quick-edit .select,.quick-edit .textarea{padding:9px 11px;font-size:.88rem}
 .quick-edit .textarea{min-height:74px}
@@ -260,7 +315,7 @@ header{
   <div class="page-head">
     <div>
       <h1>Upload Photo or Video</h1>
-      <p>Publish visual posts directly to falconspido.com with clean category discovery.</p>
+      <p>Publish visual posts directly to falconspido.com with automatic #hashtag &amp; link extraction.</p>
     </div>
     <div class="quota-pill" id="quotaPill">
       <span class="quota-dot" id="quotaDot"></span>
@@ -300,8 +355,8 @@ header{
           <div class="dz-title">Click to choose or drag &amp; drop a photo or video</div>
           <div class="dz-sub">Visual posts perform best with crisp framing and clear captions.</div>
           <div class="dz-specs">
-            <span class="spec-tag">Photos: JPG, PNG, WebP (up to 15MB)</span>
-            <span class="spec-tag">Videos: MP4, WebM, MOV (max 90s · 25MB)</span>
+            <span class="spec-tag">Photos: JPG, PNG, WebP, GIF (up to 15MB)</span>
+            <span class="spec-tag">Videos: MP4, WebM, MOV, OGG (max 90s · 25MB)</span>
           </div>
         </div>
 
@@ -319,7 +374,22 @@ header{
             <label for="captionInput">Title &amp; Caption *</label>
             <span class="char-count" id="captionCount">0 / 1200</span>
           </div>
-          <textarea id="captionInput" class="textarea" maxlength="1200" required placeholder="Describe your photo or video, include key details, links in bio/profile, and #hashtags..."></textarea>
+          <textarea id="captionInput" class="textarea" maxlength="1200" required placeholder="Write your title/caption, include #hashtags (auto-extracted!), or paste a website/GitHub link..."></textarea>
+          <div class="tags-preview" id="detectedTagsRow" hidden>
+            <span class="tags-preview-label">Auto-extracted tags:</span>
+            <div id="detectedTagsChips" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
+          </div>
+        </div>
+
+        <!-- Auto Link Preview Card (when URL appears in caption) -->
+        <div class="link-prev-card" id="linkPreviewCard" hidden>
+          <img id="lpThumb" class="link-prev-thumb" alt="Link preview" hidden>
+          <div class="link-prev-body">
+            <div class="link-prev-dom" id="lpDomain">LINK</div>
+            <div class="link-prev-title" id="lpTitle"></div>
+            <div class="link-prev-desc" id="lpDesc"></div>
+          </div>
+          <button type="button" class="link-prev-close" id="dismissLinkPreviewBtn" title="Remove link card">×</button>
         </div>
 
         <div class="grid-2">
@@ -333,13 +403,16 @@ header{
 
           <div class="field">
             <label for="locationInput">Location (Optional)</label>
-            <input type="text" id="locationInput" class="input" maxlength="80" placeholder="e.g. Noida, India / Remote">
+            <div class="input-row">
+              <input type="text" id="locationInput" class="input" maxlength="80" placeholder="e.g. Noida, India / Remote">
+              <button type="button" id="detectLocBtn" class="pill-btn is-soft" title="Auto-detect your city &amp; country">📍 Detect</button>
+            </div>
           </div>
         </div>
 
         <div class="field">
-          <label for="tagsInput">Tags / Hashtags (Optional)</label>
-          <input type="text" id="tagsInput" class="input" maxlength="200" placeholder="e.g. #remotejobs, #tech, #hiring (comma or space separated)">
+          <label for="tagsInput">Extra Tags (Optional — #hashtags in caption are added automatically)</label>
+          <input type="text" id="tagsInput" class="input" maxlength="200" placeholder="e.g. #remotejobs, #tech, #hiring">
         </div>
 
         <div class="prog-wrap" id="progWrap">
@@ -366,6 +439,11 @@ header{
           <button type="button" id="uploadAnotherBtn" class="pill-btn is-soft">+ Upload Another</button>
         </div>
       </div>
+
+      <div class="recent-tray" id="recentTray" hidden>
+        <h3>Recently Published (This Session)</h3>
+        <div class="recent-list" id="recentList"></div>
+      </div>
     </section>
 
     <!-- Right: Creator Identity Card & Quick Update -->
@@ -383,21 +461,25 @@ header{
         <ul class="guide-list">
           <li><span class="guide-dot">•</span><span>Photos up to 15MB (auto-optimized to crisp JPEG/WebP).</span></li>
           <li><span class="guide-dot">•</span><span>Short videos up to 90 seconds &amp; 25MB (2 videos / 24h).</span></li>
-          <li><span class="guide-dot">•</span><span>Keep captions clear and pick the matching category for feed discovery.</span></li>
+          <li><span class="guide-dot">•</span><span>Add #hashtags or links directly in your caption — we extract them cleanly.</span></li>
         </ul>
       </div>
 
       <div id="creatorSignedIn" hidden>
+        <input type="file" id="sideAvatarFileInput" accept="image/*" hidden>
         <div class="creator-card-head">
-          <div class="avatar">
+          <div class="avatar-drop" id="sideAvatarDrop" title="Click or drag & drop profile photo">
             <img id="sideAvatarImg" alt="Creator avatar" hidden>
             <span id="sideAvatarFallback">F</span>
+            <div class="avatar-drop-cap" id="sideAvatarCap">Photo</div>
           </div>
           <div class="creator-meta">
             <div class="creator-name" id="sideName">Creator</div>
             <div class="creator-handle" id="sideHandle">@creator</div>
           </div>
         </div>
+
+        <p class="creator-tagline" id="sideTagline" hidden></p>
 
         <div class="creator-badges">
           <span class="cat-badge" id="sideCategory">General</span>
@@ -410,17 +492,27 @@ header{
         <div class="side-actions">
           <a href="/feed" id="sideProfileLink" class="pill-btn">Live Profile ↗</a>
           <button type="button" id="toggleQuickEditBtn" class="pill-btn is-soft">Quick Edit</button>
-          <a href="/user/update" class="pill-btn" title="Open full profile editor (avatar, cover &amp; social links)">Full Edit</a>
+          <a href="/user/update" class="pill-btn" title="Open full profile editor (banner, presets &amp; social links)">Full Edit</a>
         </div>
 
         <form class="quick-edit" id="quickEditForm" hidden novalidate>
-          <h3>Quick Update Profile</h3>
+          <div class="quick-edit-head">
+            <h3>Quick Update Profile</h3>
+            <label class="pill-btn is-soft" style="cursor:pointer;padding:4px 10px;font-size:.76rem;">
+              <span id="qePhotoLabel">📷 Change Photo</span>
+              <input type="file" id="qePhotoInput" accept="image/*" hidden>
+            </label>
+          </div>
           <div id="qeErr" class="banner err" role="alert"></div>
           <div id="qeOk" class="banner ok" role="status"></div>
 
           <div class="field">
             <label for="qeName">Display Name *</label>
             <input type="text" id="qeName" class="input" required>
+          </div>
+          <div class="field">
+            <label for="qeTagline">Tagline / Specialty</label>
+            <input type="text" id="qeTagline" class="input" maxlength="120" placeholder="Short headline under your name">
           </div>
           <div class="field">
             <label for="qeCategory">Category</label>
@@ -432,7 +524,10 @@ header{
           </div>
           <div class="field">
             <label for="qeLocation">Location</label>
-            <input type="text" id="qeLocation" class="input" placeholder="City, Country">
+            <div class="input-row">
+              <input type="text" id="qeLocation" class="input" placeholder="City, Country">
+              <button type="button" id="qeDetectLocBtn" class="pill-btn is-soft" style="padding:7px 10px;font-size:.76rem;">📍</button>
+            </div>
           </div>
           <div class="field">
             <label for="qeWebsite">Website</label>
@@ -468,8 +563,8 @@ header{
   var MAX_IMAGE_BYTES = 15 * 1024 * 1024;
   var MAX_VIDEO_BYTES = 25 * 1024 * 1024;
   var MAX_VIDEO_SECONDS = 90;
+  var ADULT_SPAM_BLOCKLIST = /(xhamster|desihub|missav|blacked\.com|hotwebhd|xnxx|xvideos|pornhub|onlyfans|brazzers|redtube|youporn|sex\s*video|mms\s*sex|viral\s*mms|viral\s*link|telegram\s*link|full\s*video\s*download|bf\s*video|\bchudai\b|\bchudwa\w*|\bchut\b|\blund\b|\bgaand\b|\brandi\b|panty\s*viral|sex\s*racket|\bhaving\s+sex\b(?!\s+education)|nude\s*video|hot\s*hd\s*porn|\bporn\b|\bxxx\b|\b18\+\b)/i;
 
-  // Elements
   var errBanner = document.getElementById("errBanner");
   var okBanner = document.getElementById("okBanner");
   var guestBanner = document.getElementById("guestBanner");
@@ -489,9 +584,19 @@ header{
 
   var captionInput = document.getElementById("captionInput");
   var captionCount = document.getElementById("captionCount");
+  var detectedTagsRow = document.getElementById("detectedTagsRow");
+  var detectedTagsChips = document.getElementById("detectedTagsChips");
+  var linkPreviewCard = document.getElementById("linkPreviewCard");
+  var lpThumb = document.getElementById("lpThumb");
+  var lpDomain = document.getElementById("lpDomain");
+  var lpTitle = document.getElementById("lpTitle");
+  var lpDesc = document.getElementById("lpDesc");
+  var dismissLinkPreviewBtn = document.getElementById("dismissLinkPreviewBtn");
+
   var categorySelect = document.getElementById("categorySelect");
   var useProfileNicheBtn = document.getElementById("useProfileNicheBtn");
   var locationInput = document.getElementById("locationInput");
+  var detectLocBtn = document.getElementById("detectLocBtn");
   var tagsInput = document.getElementById("tagsInput");
 
   var progWrap = document.getElementById("progWrap");
@@ -506,15 +611,21 @@ header{
   var viewPostBtn = document.getElementById("viewPostBtn");
   var copyPostBtn = document.getElementById("copyPostBtn");
   var uploadAnotherBtn = document.getElementById("uploadAnotherBtn");
+  var recentTray = document.getElementById("recentTray");
+  var recentList = document.getElementById("recentList");
 
   // Sidebar elements
   var creatorLoading = document.getElementById("creatorLoading");
   var creatorLoggedOut = document.getElementById("creatorLoggedOut");
   var creatorSignedIn = document.getElementById("creatorSignedIn");
+  var sideAvatarFileInput = document.getElementById("sideAvatarFileInput");
+  var sideAvatarDrop = document.getElementById("sideAvatarDrop");
+  var sideAvatarCap = document.getElementById("sideAvatarCap");
   var sideAvatarImg = document.getElementById("sideAvatarImg");
   var sideAvatarFallback = document.getElementById("sideAvatarFallback");
   var sideName = document.getElementById("sideName");
   var sideHandle = document.getElementById("sideHandle");
+  var sideTagline = document.getElementById("sideTagline");
   var sideCategory = document.getElementById("sideCategory");
   var sideLocation = document.getElementById("sideLocation");
   var sideBio = document.getElementById("sideBio");
@@ -522,16 +633,19 @@ header{
   var sideProfileLink = document.getElementById("sideProfileLink");
   var toggleQuickEditBtn = document.getElementById("toggleQuickEditBtn");
   var quickEditForm = document.getElementById("quickEditForm");
+  var qePhotoLabel = document.getElementById("qePhotoLabel");
+  var qePhotoInput = document.getElementById("qePhotoInput");
   var qeErr = document.getElementById("qeErr");
   var qeOk = document.getElementById("qeOk");
   var qeName = document.getElementById("qeName");
+  var qeTagline = document.getElementById("qeTagline");
   var qeCategory = document.getElementById("qeCategory");
   var qeBio = document.getElementById("qeBio");
   var qeLocation = document.getElementById("qeLocation");
+  var qeDetectLocBtn = document.getElementById("qeDetectLocBtn");
   var qeWebsite = document.getElementById("qeWebsite");
   var qeSaveBtn = document.getElementById("qeSaveBtn");
 
-  // Populate category selects
   function fillCategorySelect(selectEl) {
     selectEl.innerHTML = "";
     CATEGORIES.forEach(function (cat) {
@@ -546,9 +660,15 @@ header{
 
   var currentToken = "";
   var currentUser = null;
-  var selectedMedia = null; // { kind: 'image'|'video', file, duration, resolution, previewUrl }
+  var dailyVideoStatus = null;
+  var selectedMedia = null;
   var lastPublishedUrl = "";
   var isUploading = false;
+  var activeLinkPreview = null;
+  var dismissedLinkUrl = "";
+  var linkDebounce = null;
+  var recentPublished = [];
+  var qePendingAvatarUrl = "";
 
   function decodeJwt(tok) {
     try {
@@ -613,6 +733,7 @@ header{
       sideAvatarImg.src = pic;
       sideAvatarImg.hidden = false;
       sideAvatarFallback.hidden = true;
+      qePendingAvatarUrl = pic;
     } else {
       sideAvatarImg.hidden = true;
       sideAvatarFallback.hidden = false;
@@ -625,6 +746,14 @@ header{
 
     authNavChip.textContent = "@" + uname;
     authNavChip.href = "/profile/" + encodeURIComponent(uname);
+
+    var tagl = (user.tagline || "").trim();
+    if (tagl) {
+      sideTagline.textContent = tagl;
+      sideTagline.hidden = false;
+    } else {
+      sideTagline.hidden = true;
+    }
 
     var cat = user.category || "General";
     sideCategory.textContent = cat;
@@ -650,7 +779,6 @@ header{
       sideWebsite.hidden = true;
     }
 
-    // Sync category quick helper + default
     if (!CATEGORIES.includes(cat)) {
       [categorySelect, qeCategory].forEach(function (sel) {
         var opt = document.createElement("option");
@@ -663,8 +791,8 @@ header{
     useProfileNicheBtn.textContent = "Use " + cat;
     useProfileNicheBtn.hidden = false;
 
-    // Populate quick edit inputs
     qeName.value = dname;
+    qeTagline.value = tagl;
     qeCategory.value = cat;
     qeBio.value = bio;
     qeLocation.value = loc;
@@ -679,6 +807,26 @@ header{
     navUpdateLink.hidden = true;
     publishBtn.textContent = "Login to Publish →";
     submitNote.textContent = "Sign in or create a free account to share photos and short videos.";
+  }
+
+  function refreshDailyStatus() {
+    if (!currentToken) return;
+    fetch(API_BASE + "/demo/video-daily-status", {
+      headers: { "x-auth-token": currentToken, "Authorization": "Bearer " + currentToken }
+    })
+      .then(function (r) { return r.json(); })
+      .then(function (q) {
+        if (q && typeof q.remaining === "number") {
+          dailyVideoStatus = q;
+          var maxD = q.maxDaily || 2;
+          quotaText.textContent = q.remaining > 0
+            ? (q.remaining + "/" + maxD + " short videos left today · Photos open")
+            : ("0/" + maxD + " daily video slots left · Photos open");
+          if (q.remaining === 0) quotaDot.classList.add("warn");
+          else quotaDot.classList.remove("warn");
+        }
+      })
+      .catch(function () {});
   }
 
   function initAuthAndQuota() {
@@ -714,20 +862,7 @@ header{
       })
       .catch(function () {});
 
-    fetch(API_BASE + "/demo/video-daily-status", {
-      headers: { "x-auth-token": tok, "Authorization": "Bearer " + tok }
-    })
-      .then(function (r) { return r.json(); })
-      .then(function (q) {
-        if (typeof q.remaining === "number") {
-          var maxD = q.maxDaily || 2;
-          quotaText.textContent = q.remaining > 0
-            ? (q.remaining + "/" + maxD + " short videos left today · Photos open")
-            : ("0/" + maxD + " daily video slots left · Photos open");
-          if (q.remaining === 0) quotaDot.classList.add("warn");
-        }
-      })
-      .catch(function () {});
+    refreshDailyStatus();
   }
 
   initAuthAndQuota();
@@ -738,15 +873,250 @@ header{
     }
   });
 
-  captionInput.addEventListener("input", function () {
-    captionCount.textContent = captionInput.value.length + " / 1200";
+  // Auto-detect geolocation helper
+  function detectLocationInto(targetInput, btnEl, onFeedback) {
+    if (!navigator.geolocation) {
+      return onFeedback("Geolocation is not supported by your browser.", true);
+    }
+    var origText = btnEl.textContent;
+    btnEl.disabled = true;
+    btnEl.textContent = "…";
+    navigator.geolocation.getCurrentPosition(
+      async function (pos) {
+        try {
+          var r = await fetch("https://nominatim.openstreetmap.org/reverse?format=json&lat=" + pos.coords.latitude + "&lon=" + pos.coords.longitude);
+          var d = await r.json().catch(function () { return {}; });
+          var a = d.address || {};
+          var city = a.city || a.town || a.state_district || a.state || "";
+          var country = a.country || "";
+          var locStr = city && country ? (city + ", " + country) : (city || country || "India");
+          targetInput.value = locStr;
+          onFeedback("Location detected: " + locStr, false);
+        } catch (_) {
+          targetInput.value = "India";
+        } finally {
+          btnEl.disabled = false;
+          btnEl.textContent = origText;
+        }
+      },
+      function () {
+        btnEl.disabled = false;
+        btnEl.textContent = origText;
+        onFeedback("Please allow location access to auto-detect.", true);
+      },
+      { timeout: 8000 }
+    );
+  }
+
+  detectLocBtn.addEventListener("click", function () {
+    detectLocationInto(locationInput, detectLocBtn, function (msg, isErr) {
+      if (isErr) showErr(msg);
+      else showOk(msg);
+    });
   });
 
+  qeDetectLocBtn.addEventListener("click", function () {
+    detectLocationInto(qeLocation, qeDetectLocBtn, function (msg, isErr) {
+      if (isErr) {
+        qeErr.textContent = msg;
+        qeErr.classList.add("show");
+      } else {
+        qeOk.textContent = msg;
+        qeOk.classList.add("show");
+      }
+    });
+  });
+
+  // Live #hashtag extraction + auto URL link preview in caption
+  function renderDetectedHashtags(text) {
+    var matches = String(text || "").match(/#[A-Za-z0-9_]+/g) || [];
+    var seen = {};
+    var unique = [];
+    matches.forEach(function (raw) {
+      var k = raw.toLowerCase();
+      if (!seen[k]) {
+        seen[k] = true;
+        unique.push(raw);
+      }
+    });
+    detectedTagsChips.innerHTML = "";
+    if (!unique.length) {
+      detectedTagsRow.hidden = true;
+      return;
+    }
+    detectedTagsRow.hidden = false;
+    unique.slice(0, 12).forEach(function (tag) {
+      var sp = document.createElement("span");
+      sp.className = "tag-chip";
+      sp.textContent = tag;
+      detectedTagsChips.appendChild(sp);
+    });
+  }
+
+  function renderLinkPreview(preview) {
+    activeLinkPreview = preview || null;
+    if (!preview) {
+      linkPreviewCard.hidden = true;
+      return;
+    }
+    lpDomain.textContent = (preview.domain || preview.siteName || "LINK").toUpperCase();
+    lpTitle.textContent = preview.title || preview.url;
+    lpDesc.textContent = preview.description || preview.url;
+    if (preview.image) {
+      lpThumb.src = preview.image;
+      lpThumb.hidden = false;
+    } else {
+      lpThumb.hidden = true;
+    }
+    linkPreviewCard.hidden = false;
+  }
+
+  function buildFallbackLinkPreview(rawUrl) {
+    try {
+      var u = new URL(rawUrl);
+      var host = u.hostname.replace(/^www\./i, "");
+      return {
+        url: rawUrl,
+        title: u.pathname && u.pathname !== "/" ? (host + u.pathname) : host,
+        description: "Open link on " + host,
+        domain: host,
+        siteName: host,
+        image: ""
+      };
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function checkCaptionLinkPreview(text) {
+    var m = String(text || "").match(/https?:\/\/[^\s"'<>]+/i);
+    if (!m) {
+      if (activeLinkPreview) renderLinkPreview(null);
+      return;
+    }
+    var foundUrl = m[0].replace(/[),;.]+$/, "");
+    if (foundUrl === dismissedLinkUrl) return;
+    if (activeLinkPreview && activeLinkPreview.url === foundUrl) return;
+
+    if (linkDebounce) clearTimeout(linkDebounce);
+    linkDebounce = setTimeout(function () {
+      fetch(API_BASE + "/post/preview/link?url=" + encodeURIComponent(foundUrl))
+        .then(function (r) { return r.json(); })
+        .then(function (data) {
+          if (data && data.success && data.preview) {
+            renderLinkPreview(data.preview);
+          } else {
+            renderLinkPreview(buildFallbackLinkPreview(foundUrl));
+          }
+        })
+        .catch(function () {
+          renderLinkPreview(buildFallbackLinkPreview(foundUrl));
+        });
+    }, 500);
+  }
+
+  captionInput.addEventListener("input", function () {
+    captionCount.textContent = captionInput.value.length + " / 1200";
+    renderDetectedHashtags(captionInput.value);
+    checkCaptionLinkPreview(captionInput.value);
+  });
+
+  dismissLinkPreviewBtn.addEventListener("click", function () {
+    if (activeLinkPreview && activeLinkPreview.url) {
+      dismissedLinkUrl = activeLinkPreview.url;
+    }
+    renderLinkPreview(null);
+  });
+
+  // Inline Quick Edit + Sidebar Avatar Drag & Drop
   toggleQuickEditBtn.addEventListener("click", function () {
     quickEditForm.hidden = !quickEditForm.hidden;
     qeErr.classList.remove("show");
     qeOk.classList.remove("show");
     toggleQuickEditBtn.textContent = quickEditForm.hidden ? "Quick Edit" : "Close Edit";
+  });
+
+  async function uploadQuickAvatarFile(file) {
+    if (!currentToken) return;
+    if (!file || !file.type || file.type.indexOf("image/") !== 0) {
+      qeErr.textContent = "Please choose a valid image file (PNG, JPG, WebP).";
+      qeErr.classList.add("show");
+      return;
+    }
+    qeErr.classList.remove("show");
+    sideAvatarCap.textContent = "…";
+    qePhotoLabel.textContent = "Uploading…";
+
+    try {
+      var compressed = await compressImage(file, 800);
+      var presRes = await fetch(API_BASE + "/demo/presign-image", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-auth-token": currentToken,
+          "Authorization": "Bearer " + currentToken
+        },
+        body: JSON.stringify({
+          filename: compressed.name || ("avatar-" + Date.now() + ".jpg"),
+          contentType: compressed.type || "image/jpeg",
+          fileSize: compressed.size
+        })
+      });
+      var urlData = await presRes.json().catch(function () { return {}; });
+      if (!presRes.ok || !urlData.url) {
+        throw new Error(urlData.error || urlData.message || "Avatar upload failed");
+      }
+
+      var putRes = await fetch(urlData.url, {
+        method: "PUT",
+        headers: { "Content-Type": compressed.type || "image/jpeg" },
+        body: compressed
+      });
+      if (!putRes.ok) throw new Error("Cloud storage upload failed");
+
+      qePendingAvatarUrl = urlData.publicUrl;
+      sideAvatarImg.src = urlData.publicUrl;
+      sideAvatarImg.hidden = false;
+      sideAvatarFallback.hidden = true;
+      quickEditForm.hidden = false;
+      toggleQuickEditBtn.textContent = "Close Edit";
+      qeOk.textContent = "Photo uploaded — click Save Profile to apply!";
+      qeOk.classList.add("show");
+    } catch (err) {
+      qeErr.textContent = err.message || "Avatar upload failed.";
+      qeErr.classList.add("show");
+    } finally {
+      sideAvatarCap.textContent = "Photo";
+      qePhotoLabel.textContent = "📷 Change Photo";
+    }
+  }
+
+  sideAvatarDrop.addEventListener("click", function () { sideAvatarFileInput.click(); });
+  sideAvatarDrop.addEventListener("dragover", function (e) {
+    e.preventDefault();
+    sideAvatarDrop.classList.add("dragover");
+  });
+  sideAvatarDrop.addEventListener("dragleave", function () {
+    sideAvatarDrop.classList.remove("dragover");
+  });
+  sideAvatarDrop.addEventListener("drop", function (e) {
+    e.preventDefault();
+    sideAvatarDrop.classList.remove("dragover");
+    if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
+      uploadQuickAvatarFile(e.dataTransfer.files[0]);
+    }
+  });
+  sideAvatarFileInput.addEventListener("change", function () {
+    if (sideAvatarFileInput.files && sideAvatarFileInput.files[0]) {
+      uploadQuickAvatarFile(sideAvatarFileInput.files[0]);
+    }
+    sideAvatarFileInput.value = "";
+  });
+  qePhotoInput.addEventListener("change", function () {
+    if (qePhotoInput.files && qePhotoInput.files[0]) {
+      uploadQuickAvatarFile(qePhotoInput.files[0]);
+    }
+    qePhotoInput.value = "";
   });
 
   quickEditForm.addEventListener("submit", async function (e) {
@@ -775,14 +1145,16 @@ header{
         body: JSON.stringify({
           name: cleanName,
           username: (currentUser && currentUser.username) || "",
+          tagline: qeTagline.value.trim(),
           category: qeCategory.value || "General",
           bio: qeBio.value.trim(),
           location: qeLocation.value.trim(),
-          website: qeWebsite.value.trim()
+          website: qeWebsite.value.trim(),
+          profilePicture: qePendingAvatarUrl || (currentUser && currentUser.profilePicture) || ""
         })
       });
       var data = await res.json().catch(function () { return {}; });
-      if (!res.ok) throw new Error(data.message || "Update failed");
+      if (!res.ok) throw new Error(data.message || data.error || "Update failed");
 
       if (data.token) {
         currentToken = data.token;
@@ -842,7 +1214,7 @@ header{
         });
       };
       v.onerror = function () {
-        reject(new Error("Could not read this video file. Please try MP4, WebM, or MOV."));
+        reject(new Error("Could not read this video file. Please try MP4, WebM, MOV, or OGG."));
       };
       v.src = objectUrl;
     });
@@ -874,6 +1246,12 @@ header{
       }
     }
 
+    if (isVid && dailyVideoStatus && dailyVideoStatus.allowed === false) {
+      mediaFileInput.value = "";
+      showErr("Daily video limit reached (" + (dailyVideoStatus.uploadedToday || 2) + "/" + (dailyVideoStatus.maxDaily || 2) + " videos used in 24h). You can still upload photos today!");
+      return;
+    }
+
     if (isImg) {
       if (file.size > MAX_IMAGE_BYTES) {
         showErr("Photo is " + formatBytes(file.size) + ". Max allowed size is 15MB.");
@@ -890,7 +1268,6 @@ header{
       return;
     }
 
-    // Video validation
     if (file.size > MAX_VIDEO_BYTES) {
       showErr("Video is " + formatBytes(file.size) + ". Maximum allowed video size is 25MB.");
       return;
@@ -949,7 +1326,7 @@ header{
 
   function compressImage(file, maxW) {
     return new Promise(function (resolve) {
-      if (!file || !file.type || file.type === "image/gif" || file.type.indexOf("image/") !== 0) {
+      if (!file || !file.type || file.type === "image/gif" || file.type === "image/svg+xml" || file.type.indexOf("image/") !== 0) {
         return resolve(file);
       }
       var img = new Image();
@@ -1062,11 +1439,72 @@ header{
         out.push(clean);
       }
     }
-    var fromExplicit = String(explicitInput || "").split(/[\s,]+/);
-    fromExplicit.forEach(pushTag);
     var hashMatches = String(caption || "").match(/#([A-Za-z0-9_]+)/g) || [];
     hashMatches.forEach(pushTag);
+    var fromExplicit = String(explicitInput || "").split(/[\s,]+/);
+    fromExplicit.forEach(pushTag);
     return out.slice(0, 12);
+  }
+
+  function renderRecentTray() {
+    if (!recentPublished.length) {
+      recentTray.hidden = true;
+      return;
+    }
+    recentTray.hidden = false;
+    recentList.innerHTML = "";
+    recentPublished.forEach(function (item) {
+      var row = document.createElement("div");
+      row.className = "recent-item";
+
+      var left = document.createElement("div");
+      left.className = "recent-left";
+
+      var img = document.createElement("img");
+      img.className = "recent-thumb";
+      img.src = item.thumb || "/assets/favicon-96x96.png";
+      img.alt = "";
+
+      var meta = document.createElement("div");
+      meta.className = "recent-meta";
+      var tit = document.createElement("div");
+      tit.className = "recent-title";
+      tit.textContent = item.title;
+      var sub = document.createElement("div");
+      sub.className = "recent-sub";
+      sub.textContent = item.category + " · " + (item.isVideo ? "Video" : "Photo");
+      meta.appendChild(tit);
+      meta.appendChild(sub);
+
+      left.appendChild(img);
+      left.appendChild(meta);
+
+      var acts = document.createElement("div");
+      acts.className = "recent-acts";
+
+      var openA = document.createElement("a");
+      openA.href = item.path;
+      openA.className = "pill-btn";
+      openA.textContent = "Open ↗";
+
+      var copyBtn = document.createElement("button");
+      copyBtn.type = "button";
+      copyBtn.className = "pill-btn is-soft";
+      copyBtn.textContent = "Copy URL";
+      copyBtn.addEventListener("click", function () {
+        if (!navigator.clipboard) return;
+        navigator.clipboard.writeText(item.fullUrl).then(function () {
+          copyBtn.textContent = "Copied!";
+          setTimeout(function () { copyBtn.textContent = "Copy URL"; }, 1600);
+        }).catch(function () {});
+      });
+
+      acts.appendChild(openA);
+      acts.appendChild(copyBtn);
+      row.appendChild(left);
+      row.appendChild(acts);
+      recentList.appendChild(row);
+    });
   }
 
   uploadForm.addEventListener("submit", async function (e) {
@@ -1091,6 +1529,11 @@ header{
       return;
     }
 
+    if (ADULT_SPAM_BLOCKLIST.test(caption + " " + tagsInput.value)) {
+      showErr("Explicit adult or spam link content is not allowed on falconspido.com.");
+      return;
+    }
+
     isUploading = true;
     publishBtn.disabled = true;
     publishBtn.textContent = "Uploading…";
@@ -1102,9 +1545,12 @@ header{
         title: caption,
         category: categorySelect.value || "General",
         tags: tagsArr.join(","),
-        location: locationInput.value.trim(),
+        location: locationInput.value.trim() || undefined,
+        linkPreview: activeLinkPreview || undefined,
         fileSize: selectedMedia.file.size
       };
+
+      var fallbackThumb = "";
 
       if (selectedMedia.kind === "image") {
         setProgress(10, "Optimizing image…");
@@ -1137,6 +1583,7 @@ header{
         payload.fileSize = compressed.size;
         payload.imageKey = presImg.key;
         payload.imageUrl = presImg.publicUrl;
+        fallbackThumb = presImg.publicUrl;
       } else {
         setProgress(10, "Generating video thumbnail…");
         var thumbBlob = await extractVideoThumbnail(selectedMedia.file, selectedMedia.duration);
@@ -1182,6 +1629,7 @@ header{
         payload.thumbnailUrl = presVid.thumbUpload.publicUrl;
         payload.duration = selectedMedia.duration;
         payload.resolution = selectedMedia.resolution;
+        fallbackThumb = presVid.thumbUpload.publicUrl;
       }
 
       setProgress(94, "Publishing to community feed…");
@@ -1205,17 +1653,31 @@ header{
       lastPublishedUrl = window.location.origin + postPath;
 
       var uploadedKind = selectedMedia.kind;
+      recentPublished.unshift({
+        id: postId,
+        title: (confData.post.title || caption).split("\n")[0],
+        category: confData.post.category || payload.category,
+        isVideo: uploadedKind === "video",
+        thumb: confData.post.thumbnail || fallbackThumb,
+        path: postPath,
+        fullUrl: lastPublishedUrl
+      });
+      renderRecentTray();
+
       viewPostBtn.href = postPath;
-      successMsg.textContent = "Published cleanly under " + payload.category + ". Your post is ready to view and share.";
+      successMsg.textContent = "Published cleanly under " + payload.category + (tagsArr.length ? (" with " + tagsArr.length + " tags") : "") + ".";
       successBox.hidden = false;
 
       clearSelectedMedia();
       captionInput.value = "";
       captionCount.textContent = "0 / 1200";
       tagsInput.value = "";
+      renderDetectedHashtags("");
+      renderLinkPreview(null);
+      dismissedLinkUrl = "";
 
       if (uploadedKind === "video") {
-        initAuthAndQuota();
+        refreshDailyStatus();
       }
       setTimeout(resetProgress, 1200);
     } catch (err) {

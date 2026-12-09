@@ -18,8 +18,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f4f7fb;--card:#fff;--ink:#0d2038;--mute:#53647c;--line:#dbe3ee;
-  --blue:#1d4ed8;--blue-d:#173fb0;--sun:#ffc533;--ok:#0b8a5b;--err:#dc2626;--soft:#eaf0f8;
+  --bg:#f4f7fb;--card:#ffffff;--ink:#0d2038;--mute:#53647c;--line:#dbe3ee;
+  --blue:#1d4ed8;--blue-d:#173fb0;--sun:#ffc533;--ok:#0b8a5b;--err:#dc2626;--soft:#eaf0f8;--surface:#f8fafd;
 }
 *{box-sizing:border-box;margin:0}
 body{font:15.5px/1.55 "Hanken Grotesk",system-ui,sans-serif;background:var(--bg);color:var(--ink);min-height:100dvh;-webkit-font-smoothing:antialiased}
@@ -27,50 +27,135 @@ h1,h2,h3{font-family:"Bricolage Grotesque","Hanken Grotesk",sans-serif;line-heig
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 [hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .wrap{max-width:1040px;margin:0 auto;padding:0 16px}
-.shell{max-width:760px;margin:0 auto;padding:24px 16px 64px}
+.shell{max-width:780px;margin:0 auto;padding:24px 16px 64px}
 
-header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:40;background:rgba(244,247,251,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .bar{display:flex;align-items:center;justify-content:space-between;height:64px;gap:10px}
 .brand{display:flex;align-items:center;gap:10px;font:800 1.2rem "Bricolage Grotesque",sans-serif}
 .brand i{font-style:normal;color:var(--blue)}
 .nav-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.pill-btn{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:.84rem;font-weight:700;color:var(--ink);transition:border-color .15s,transform .15s;white-space:nowrap}
+.pill-btn{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:.84rem;font-weight:700;color:var(--ink);transition:border-color .15s,transform .15s,background .15s;white-space:nowrap}
 .pill-btn:hover{border-color:var(--blue);transform:translateY(-1px)}
 .pill-btn.is-primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.pill-btn.is-primary:hover{background:var(--blue-d);border-color:var(--blue-d)}
+.pill-btn.is-soft{background:var(--soft);border-color:transparent;color:var(--blue)}
+.pill-btn.is-danger{background:#fef2f2;border-color:#fecaca;color:var(--err)}
+.pill-btn:disabled{opacity:.6;cursor:not-allowed;transform:none}
 
-.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 14px 36px rgba(13,32,56,.06)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 10px 30px rgba(13,32,56,.06)}
 @media(max-width:600px){.card{padding:18px 15px}}
 .head-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--line)}
 .head-row h1{font-size:1.65rem;font-weight:800}
 .head-row p{font-size:.9rem;color:var(--mute);margin-top:3px}
+.head-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 
 .banner{padding:11px 14px;border-radius:12px;font-size:.88rem;font-weight:600;margin-bottom:16px;display:none}
 .banner.show{display:block}
-.banner.err{background:color-mix(in srgb,var(--err) 14%,transparent);color:var(--err);border:1px solid color-mix(in srgb,var(--err) 35%,transparent)}
-.banner.ok{background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok);border:1px solid color-mix(in srgb,var(--ok) 35%,transparent)}
+.banner.err{background:#fef2f2;color:var(--err);border:1px solid #fecaca}
+.banner.ok{background:#ecfdf5;color:var(--ok);border:1px solid #a7f3d0}
 
-.cover-box{position:relative;height:140px;border-radius:16px;overflow:hidden;background:linear-gradient(125deg,#1d4ed8 0%,#0d2038 65%,#102a8f 100%);border:1px solid var(--line);margin-bottom:14px}
+/* Live Preview Card */
+.live-preview-card{
+  margin-bottom:18px;padding:16px;border-radius:16px;background:var(--surface);
+  border:1.5px solid #cfe0fc;box-shadow:0 8px 22px rgba(29,78,216,.08);
+}
+.lp-kicker{display:flex;align-items:center;justify-content:space-between;font-size:.76rem;font-weight:800;color:var(--blue);text-transform:uppercase;letter-spacing:.04em;margin-bottom:10px}
+.lp-row{display:flex;align-items:center;gap:13px}
+.lp-av{width:56px;height:56px;border-radius:50%;overflow:hidden;flex:none;background:linear-gradient(135deg,#2f6bff,#102a8f);color:#fff;display:grid;place-items:center;font:800 1.25rem "Bricolage Grotesque",sans-serif;border:2px solid #fff;box-shadow:0 4px 12px rgba(13,32,56,.12)}
+.lp-av img{width:100%;height:100%;object-fit:cover;display:block}
+.lp-meta{min-width:0;flex:1}
+.lp-name-row{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.lp-name{font-weight:800;font-size:1rem;color:var(--ink)}
+.lp-cat{font-size:.73rem;font-weight:700;padding:2px 9px;border-radius:999px;background:#eef4ff;border:1px solid #cfe0fc;color:var(--blue)}
+.lp-handle{font-size:.82rem;color:var(--mute);font-weight:600}
+.lp-tag{font-size:.83rem;color:var(--ink);margin-top:3px;font-weight:600}
+
+/* Cover Banner Dropzone */
+.cover-box{
+  position:relative;height:165px;border-radius:16px;overflow:hidden;
+  background:linear-gradient(125deg,#1d4ed8 0%,#0d2038 68%,#102a8f 100%);
+  border:2px dashed transparent;margin-bottom:12px;transition:border-color .15s,transform .15s;
+}
+.cover-box.dragover{border-color:var(--sun);transform:scale(1.006)}
 .cover-box img{width:100%;height:100%;object-fit:cover;display:block}
-.cover-actions{position:absolute;right:12px;bottom:12px;display:flex;gap:8px;flex-wrap:wrap}
-.glass-btn{padding:6px 12px;border-radius:999px;background:rgba(10,20,36,.78);color:#fff;font-size:.78rem;font-weight:700;border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(8px)}
+.cover-empty{
+  width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  color:rgba(255,255,255,.88);text-align:center;padding:14px;font-size:.86rem;font-weight:600;pointer-events:none;
+}
+.cover-empty span{font-size:.76rem;color:rgba(255,255,255,.68);margin-top:3px}
+.cover-drop-overlay{
+  position:absolute;inset:0;background:rgba(29,78,216,.84);color:#fff;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:.95rem;z-index:5;
+}
+.cover-actions{position:absolute;right:12px;top:12px;display:flex;gap:7px;flex-wrap:wrap;z-index:4}
+.glass-btn{
+  padding:6px 12px;border-radius:999px;background:rgba(13,32,56,.78);color:#fff;
+  font-size:.78rem;font-weight:700;border:1px solid rgba(255,255,255,.24);backdrop-filter:blur(8px);
+  display:inline-flex;align-items:center;gap:5px;transition:background .15s;
+}
+.glass-btn:hover{background:rgba(13,32,56,.94)}
+.glass-btn.del:hover{background:rgba(220,38,38,.9)}
 
-.av-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:20px}
-.av-preview{width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid var(--line);background:linear-gradient(135deg,#2f6bff,#102a8f);color:#fff;display:grid;place-items:center;font:800 1.9rem "Bricolage Grotesque",sans-serif;flex:none}
+/* Preset Drawer */
+.preset-tray{
+  margin-bottom:16px;padding:12px;border-radius:14px;background:var(--surface);border:1px solid var(--line);
+}
+.preset-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;font-size:.82rem;font-weight:800;color:var(--ink)}
+.banner-preset-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+@media(max-width:540px){.banner-preset-grid{grid-template-columns:repeat(2,1fr)}}
+.preset-tile{
+  position:relative;height:62px;border-radius:10px;overflow:hidden;border:2px solid var(--line);
+  transition:border-color .15s,transform .15s;text-align:left;
+}
+.preset-tile:hover{border-color:var(--blue);transform:translateY(-1px)}
+.preset-tile img{width:100%;height:100%;object-fit:cover;display:block}
+.preset-tile span{
+  position:absolute;inset:auto 0 0 0;padding:4px 7px;background:linear-gradient(to top,rgba(13,32,56,.85),transparent);
+  color:#fff;font-size:.72rem;font-weight:700;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.avatar-preset-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+@media(max-width:540px){.avatar-preset-grid{grid-template-columns:repeat(3,1fr)}}
+.av-preset-btn{
+  display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 6px;border-radius:12px;
+  background:var(--card);border:1px solid var(--line);font-size:.72rem;font-weight:700;color:var(--mute);
+}
+.av-preset-btn:hover{border-color:var(--blue);color:var(--ink)}
+.av-preset-btn img{width:42px;height:42px;border-radius:50%;object-fit:cover;background:var(--soft)}
+
+/* Avatar Row with Drag & Drop */
+.av-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:18px;padding:12px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
+.av-drop-wrap{
+  position:relative;width:88px;height:88px;border-radius:50%;flex:none;cursor:pointer;overflow:hidden;
+  border:3px solid var(--card);box-shadow:0 6px 18px rgba(13,32,56,.12);transition:box-shadow .15s,transform .15s;
+}
+.av-drop-wrap.dragover{box-shadow:0 0 0 4px var(--blue);transform:scale(1.04)}
+.av-preview{width:100%;height:100%;object-fit:cover;background:linear-gradient(135deg,#2f6bff,#102a8f);color:#fff;display:grid;place-items:center;font:800 1.95rem "Bricolage Grotesque",sans-serif}
+.av-hover-cap{
+  position:absolute;inset:0;background:rgba(13,32,56,.62);color:#fff;font-size:.72rem;font-weight:800;
+  display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .15s;text-align:center;padding:4px;
+}
+.av-drop-wrap:hover .av-hover-cap,.av-drop-wrap.dragover .av-hover-cap{opacity:1}
 .av-controls{flex:1;min-width:220px;display:flex;flex-direction:column;gap:8px}
+.av-hint{font-size:.78rem;color:var(--mute);font-weight:600}
 
 .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media(max-width:620px){.grid-2{grid-template-columns:1fr}}
 .field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
-.field label{font-size:.82rem;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
-.input,.select,.textarea{width:100%;padding:10px 13px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:.94rem;transition:border-color .15s}
-.input:focus,.select:focus,.textarea:focus{outline:none;border-color:var(--blue)}
-.textarea{resize:vertical;min-height:92px}
+.field-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.field label{font-size:.8rem;font-weight:800;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.char-count{font-size:.76rem;color:var(--mute);font-weight:600}
+.input,.select,.textarea{width:100%;padding:10px 13px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:.94rem;transition:border-color .15s,background .15s}
+.input:focus,.select:focus,.textarea:focus{outline:none;border-color:var(--blue);background:var(--card)}
+.textarea{resize:vertical;min-height:94px}
+.input-row{display:flex;gap:8px;align-items:center}
+.input-row .input{flex:1}
 
 .section-title{font-size:.95rem;font-weight:800;margin:18px 0 10px;padding-top:14px;border-top:1px solid var(--line)}
 .save-row{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
-.submit-btn{padding:11px 24px;border-radius:999px;background:var(--blue);color:#fff;font-weight:800;font-size:.95rem;transition:opacity .15s,transform .15s}
-.submit-btn:hover{opacity:.94;transform:translateY(-1px)}
+.submit-btn{padding:11px 24px;border-radius:999px;background:var(--blue);color:#fff;font-weight:800;font-size:.95rem;box-shadow:0 8px 20px rgba(29,78,216,.2);transition:background .15s,transform .15s}
+.submit-btn:hover:not(:disabled){background:var(--blue-d);transform:translateY(-1px)}
 .submit-btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
 
 .auth-gate{text-align:center;padding:36px 20px}
@@ -111,42 +196,97 @@ header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 8
       <div class="head-row">
         <div>
           <h1>Update Profile</h1>
-          <p>Keep your avatar, bio, category, and links accurate to build creator &amp; search trust.</p>
+          <p>Drag &amp; drop cover/avatar photos, choose presets, and keep creator details trusted.</p>
         </div>
-        <a href="/feed" id="backToProfileBtn" class="pill-btn">View Live Profile ↗</a>
+        <div class="head-tools">
+          <button type="button" id="togglePreviewBtn" class="pill-btn is-soft">👁 Live Preview</button>
+          <a href="/feed" id="backToProfileBtn" class="pill-btn">View Live Profile ↗</a>
+        </div>
+      </div>
+
+      <div id="livePreviewCard" class="live-preview-card" hidden>
+        <div class="lp-kicker">
+          <span>Live Profile Card Preview</span>
+          <span>How visitors see you</span>
+        </div>
+        <div class="lp-row">
+          <div class="lp-av">
+            <img id="lpAvatarImg" alt="Preview avatar" hidden>
+            <span id="lpAvatarFallback">F</span>
+          </div>
+          <div class="lp-meta">
+            <div class="lp-name-row">
+              <span class="lp-name" id="lpName">Your Name</span>
+              <span class="lp-cat" id="lpCategory">General</span>
+            </div>
+            <div class="lp-handle" id="lpHandle">@username</div>
+            <div class="lp-tag" id="lpTagline" hidden></div>
+          </div>
+        </div>
       </div>
 
       <div id="errBanner" class="banner err" role="alert"></div>
       <div id="okBanner" class="banner ok" role="status"></div>
 
       <form id="updateForm" novalidate>
+        <!-- Cover Banner with Drag & Drop + Presets + Remove -->
         <div class="cover-box" id="coverPreviewBox">
           <img id="coverPreviewImg" alt="Cover preview" hidden>
+          <div class="cover-empty" id="coverEmptyState">
+            Upload or drag &amp; drop a widescreen cover banner
+            <span>Recommended 1500x500 (3:1) or 16:9 JPG, PNG, WebP</span>
+          </div>
+          <div class="cover-drop-overlay" id="coverDropOverlay" hidden>Drop Cover Banner Here</div>
           <div class="cover-actions">
             <label class="glass-btn" style="cursor:pointer;">
               <span id="coverUploadLabel">Upload Cover</span>
               <input type="file" id="coverFileInput" accept="image/*" hidden>
             </label>
+            <button type="button" id="toggleBannerPresetsBtn" class="glass-btn">Presets</button>
+            <button type="button" id="removeCoverBtn" class="glass-btn del" hidden title="Remove cover banner">Remove</button>
           </div>
         </div>
 
+        <div id="bannerPresetsTray" class="preset-tray" hidden>
+          <div class="preset-head">
+            <span>Select Curated Cover Banner</span>
+            <button type="button" id="closeBannerPresetsBtn" class="pill-btn">Close</button>
+          </div>
+          <div class="banner-preset-grid" id="bannerPresetsGrid"></div>
+        </div>
+
+        <!-- Avatar Dropzone + Presets + Remove -->
         <div class="av-row">
-          <div id="avatarFallback" class="av-preview">F</div>
-          <img id="avatarPreviewImg" class="av-preview" alt="Profile avatar preview" hidden>
+          <div class="av-drop-wrap" id="avatarDropZone" title="Click or drag & drop profile photo">
+            <div id="avatarFallback" class="av-preview">F</div>
+            <img id="avatarPreviewImg" class="av-preview" alt="Profile avatar preview" hidden>
+            <div class="av-hover-cap" id="avatarOverlayCap">Change / Drop</div>
+          </div>
           <div class="av-controls">
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <label class="pill-btn" style="cursor:pointer;">
-                <span id="avatarUploadLabel">📷 Upload Profile Photo</span>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <label class="pill-btn is-primary" style="cursor:pointer;">
+                <span id="avatarUploadLabel">📷 Upload Photo</span>
                 <input type="file" id="avatarFileInput" accept="image/*" hidden>
               </label>
+              <button type="button" id="toggleAvatarPresetsBtn" class="pill-btn is-soft">Avatar Presets</button>
+              <button type="button" id="removeAvatarBtn" class="pill-btn is-danger" hidden>Remove</button>
             </div>
-            <input type="url" id="profilePictureInput" class="input" placeholder="Or paste profile photo URL (https://...)">
+            <span class="av-hint">Drag &amp; drop a square image directly onto the circle, pick a preset, or paste an image URL:</span>
+            <input type="url" id="profilePictureInput" class="input" placeholder="https://... (direct profile photo URL)">
           </div>
+        </div>
+
+        <div id="avatarPresetsTray" class="preset-tray" hidden>
+          <div class="preset-head">
+            <span>Select Quick Avatar Icon</span>
+            <button type="button" id="closeAvatarPresetsBtn" class="pill-btn">Close</button>
+          </div>
+          <div class="avatar-preset-grid" id="avatarPresetsGrid"></div>
         </div>
 
         <div class="field">
           <label for="coverImageInput">Cover Banner URL (Optional)</label>
-          <input type="url" id="coverImageInput" class="input" placeholder="https://...">
+          <input type="url" id="coverImageInput" class="input" placeholder="https://... (or drag &amp; drop cover image above)">
         </div>
 
         <div class="grid-2">
@@ -176,19 +316,28 @@ header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 8
         </div>
 
         <div class="field">
-          <label for="taglineInput">Tagline / Specialty</label>
-          <input type="text" id="taglineInput" class="input" placeholder="e.g. Tech Creator, Startup Analyst & Video Producer">
+          <div class="field-head">
+            <label for="taglineInput">Tagline / Specialty</label>
+            <span class="char-count" id="taglineCount">0 / 120</span>
+          </div>
+          <input type="text" id="taglineInput" class="input" maxlength="120" placeholder="e.g. Tech Creator, Startup Analyst & Video Producer">
         </div>
 
         <div class="field">
-          <label for="bioInput">Creator Bio</label>
-          <textarea id="bioInput" class="textarea" placeholder="Tell readers, creators, and Google who you are and what you share..."></textarea>
+          <div class="field-head">
+            <label for="bioInput">Creator Bio</label>
+            <span class="char-count" id="bioCount">0 / 500</span>
+          </div>
+          <textarea id="bioInput" class="textarea" maxlength="500" placeholder="Tell readers, creators, and search engines who you are and what you share..."></textarea>
         </div>
 
         <div class="grid-2">
           <div class="field">
             <label for="locationInput">Location</label>
-            <input type="text" id="locationInput" class="input" placeholder="e.g. New Delhi, India">
+            <div class="input-row">
+              <input type="text" id="locationInput" class="input" placeholder="e.g. New Delhi, India">
+              <button type="button" id="detectLocBtn" class="pill-btn is-soft" title="Auto-detect city &amp; country">📍 Detect</button>
+            </div>
           </div>
           <div class="field">
             <label for="websiteInput">Website</label>
@@ -248,6 +397,24 @@ header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 8
     "Spirituality & Culture", "Astrology", "Real Estate"
   ];
 
+  var PRESET_BANNERS = [
+    { name: "Cosmic Nebula", url: "https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?w=1600&auto=format&fit=crop&q=80" },
+    { name: "Cyber Tech", url: "https://images.unsplash.com/photo-1518770660439-4636190af475?w=1600&auto=format&fit=crop&q=80" },
+    { name: "Sunset Horizon", url: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1600&auto=format&fit=crop&q=80" },
+    { name: "Aurora Glow", url: "https://images.unsplash.com/photo-1531366936337-7c912a4589a7?w=1600&auto=format&fit=crop&q=80" },
+    { name: "Minimalist Slate", url: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=1600&auto=format&fit=crop&q=80" },
+    { name: "Electric Violet", url: "https://images.unsplash.com/photo-1550684848-fac1c5b4e853?w=1600&auto=format&fit=crop&q=80" }
+  ];
+
+  var PRESET_AVATARS = [
+    { name: "Cyber Bot", url: "https://api.dicebear.com/7.x/bottts/svg?seed=FalconSpido" },
+    { name: "Blue Spark", url: "https://api.dicebear.com/7.x/identicon/svg?seed=BlueSpark&backgroundColor=1d4ed8" },
+    { name: "Violet Pulse", url: "https://api.dicebear.com/7.x/identicon/svg?seed=VioletPulse&backgroundColor=7c3aed" },
+    { name: "Geometric", url: "https://api.dicebear.com/7.x/shapes/svg?seed=FalconMinimal" },
+    { name: "Neon Bot", url: "https://api.dicebear.com/7.x/bottts/svg?seed=NeonCreator" },
+    { name: "Emerald", url: "https://api.dicebear.com/7.x/identicon/svg?seed=EmeraldDev&backgroundColor=059669" }
+  ];
+
   var authGate = document.getElementById("authGate");
   var editorWrap = document.getElementById("editorWrap");
   var errEl = document.getElementById("errBanner");
@@ -255,13 +422,25 @@ header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 8
   var form = document.getElementById("updateForm");
   var saveBtn = document.getElementById("saveBtn");
 
+  var togglePreviewBtn = document.getElementById("togglePreviewBtn");
+  var livePreviewCard = document.getElementById("livePreviewCard");
+  var lpAvatarImg = document.getElementById("lpAvatarImg");
+  var lpAvatarFallback = document.getElementById("lpAvatarFallback");
+  var lpName = document.getElementById("lpName");
+  var lpCategory = document.getElementById("lpCategory");
+  var lpHandle = document.getElementById("lpHandle");
+  var lpTagline = document.getElementById("lpTagline");
+
   var nameInput = document.getElementById("nameInput");
   var usernameInput = document.getElementById("usernameInput");
   var categoryInput = document.getElementById("categoryInput");
   var accountTypeInput = document.getElementById("accountTypeInput");
   var taglineInput = document.getElementById("taglineInput");
+  var taglineCount = document.getElementById("taglineCount");
   var bioInput = document.getElementById("bioInput");
+  var bioCount = document.getElementById("bioCount");
   var locationInput = document.getElementById("locationInput");
+  var detectLocBtn = document.getElementById("detectLocBtn");
   var websiteInput = document.getElementById("websiteInput");
   var profilePictureInput = document.getElementById("profilePictureInput");
   var coverImageInput = document.getElementById("coverImageInput");
@@ -271,34 +450,86 @@ header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 8
   var linkedinInput = document.getElementById("linkedinInput");
   var githubInput = document.getElementById("githubInput");
 
+  var coverPreviewBox = document.getElementById("coverPreviewBox");
+  var coverEmptyState = document.getElementById("coverEmptyState");
+  var coverDropOverlay = document.getElementById("coverDropOverlay");
+  var coverFileInput = document.getElementById("coverFileInput");
+  var coverPreviewImg = document.getElementById("coverPreviewImg");
+  var coverUploadLabel = document.getElementById("coverUploadLabel");
+  var removeCoverBtn = document.getElementById("removeCoverBtn");
+  var toggleBannerPresetsBtn = document.getElementById("toggleBannerPresetsBtn");
+  var bannerPresetsTray = document.getElementById("bannerPresetsTray");
+  var closeBannerPresetsBtn = document.getElementById("closeBannerPresetsBtn");
+  var bannerPresetsGrid = document.getElementById("bannerPresetsGrid");
+
+  var avatarDropZone = document.getElementById("avatarDropZone");
+  var avatarOverlayCap = document.getElementById("avatarOverlayCap");
+  var avatarFileInput = document.getElementById("avatarFileInput");
   var avatarPreviewImg = document.getElementById("avatarPreviewImg");
   var avatarFallback = document.getElementById("avatarFallback");
-  var coverPreviewImg = document.getElementById("coverPreviewImg");
-  var avatarFileInput = document.getElementById("avatarFileInput");
-  var coverFileInput = document.getElementById("coverFileInput");
   var avatarUploadLabel = document.getElementById("avatarUploadLabel");
-  var coverUploadLabel = document.getElementById("coverUploadLabel");
+  var removeAvatarBtn = document.getElementById("removeAvatarBtn");
+  var toggleAvatarPresetsBtn = document.getElementById("toggleAvatarPresetsBtn");
+  var avatarPresetsTray = document.getElementById("avatarPresetsTray");
+  var closeAvatarPresetsBtn = document.getElementById("closeAvatarPresetsBtn");
+  var avatarPresetsGrid = document.getElementById("avatarPresetsGrid");
+
   var viewProfileNav = document.getElementById("viewProfileNav");
   var backToProfileBtn = document.getElementById("backToProfileBtn");
   var cancelBtn = document.getElementById("cancelBtn");
 
-  CATEGORIES.forEach(function (c) {
+  var explicitlyRemovedAvatar = false;
+  var explicitlyRemovedCover = false;
+
+  CATEGORIES.forEach(function (cat) {
     var opt = document.createElement("option");
-    opt.value = c;
-    opt.textContent = c;
+    opt.value = cat;
+    opt.textContent = cat;
     categoryInput.appendChild(opt);
   });
 
-  function decodeJwt(tok) {
-    try {
-      var parts = String(tok || "").split(".");
-      if (parts.length < 2) return null;
-      var b64 = parts[1].replace(/-/g, "+").replace(/_/g, "/");
-      return JSON.parse(decodeURIComponent(escape(atob(b64))));
-    } catch (_) {
-      return null;
-    }
-  }
+  // Render curated presets
+  PRESET_BANNERS.forEach(function (p) {
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "preset-tile";
+    var img = document.createElement("img");
+    img.src = p.url;
+    img.alt = p.name;
+    var cap = document.createElement("span");
+    cap.textContent = p.name;
+    btn.appendChild(img);
+    btn.appendChild(cap);
+    btn.addEventListener("click", function () {
+      coverImageInput.value = p.url;
+      explicitlyRemovedCover = false;
+      bannerPresetsTray.hidden = true;
+      syncMediaPreviews();
+      showOk("Applied " + p.name + " cover — click Save Profile Changes!");
+    });
+    bannerPresetsGrid.appendChild(btn);
+  });
+
+  PRESET_AVATARS.forEach(function (p) {
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "av-preset-btn";
+    var img = document.createElement("img");
+    img.src = p.url;
+    img.alt = p.name;
+    var cap = document.createElement("span");
+    cap.textContent = p.name;
+    btn.appendChild(img);
+    btn.appendChild(cap);
+    btn.addEventListener("click", function () {
+      profilePictureInput.value = p.url;
+      explicitlyRemovedAvatar = false;
+      avatarPresetsTray.hidden = true;
+      syncMediaPreviews();
+      showOk("Applied " + p.name + " avatar — click Save Profile Changes!");
+    });
+    avatarPresetsGrid.appendChild(btn);
+  });
 
   function showErr(msg) {
     errEl.textContent = msg;
@@ -312,24 +543,68 @@ header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 8
     errEl.classList.remove("show");
   }
 
+  function decodeJwt(tok) {
+    try {
+      var parts = tok.split(".");
+      if (parts.length !== 3) return null;
+      var payload = parts[1].replace(/-/g, "+").replace(/_/g, "/");
+      return JSON.parse(atob(payload));
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function syncCounters() {
+    taglineCount.textContent = (taglineInput.value || "").length + " / 120";
+    bioCount.textContent = (bioInput.value || "").length + " / 500";
+  }
+
   function syncMediaPreviews() {
     var pic = (profilePictureInput.value || "").trim();
+    var initialChar = (usernameInput.value || nameInput.value || "F").slice(0, 1).toUpperCase();
     if (pic && pic !== "/Fondpeace.jpg") {
       avatarPreviewImg.src = pic;
       avatarPreviewImg.hidden = false;
       avatarFallback.hidden = true;
+      removeAvatarBtn.hidden = false;
+      lpAvatarImg.src = pic;
+      lpAvatarImg.hidden = false;
+      lpAvatarFallback.hidden = true;
     } else {
       avatarPreviewImg.hidden = true;
       avatarFallback.hidden = false;
-      avatarFallback.textContent = (usernameInput.value || nameInput.value || "F").slice(0, 1).toUpperCase();
+      avatarFallback.textContent = initialChar;
+      removeAvatarBtn.hidden = true;
+      lpAvatarImg.hidden = true;
+      lpAvatarFallback.hidden = false;
+      lpAvatarFallback.textContent = initialChar;
     }
+
     var cov = (coverImageInput.value || "").trim();
     if (cov) {
       coverPreviewImg.src = cov;
       coverPreviewImg.hidden = false;
+      coverEmptyState.hidden = true;
+      coverUploadLabel.textContent = "Change Cover";
+      removeCoverBtn.hidden = false;
     } else {
       coverPreviewImg.hidden = true;
+      coverEmptyState.hidden = false;
+      coverUploadLabel.textContent = "Upload Cover";
+      removeCoverBtn.hidden = true;
     }
+
+    lpName.textContent = (nameInput.value || "").trim() || "Your Name";
+    lpCategory.textContent = categoryInput.value || "General";
+    lpHandle.textContent = "@" + ((usernameInput.value || "username").trim().replace(/^@+/, ""));
+    var tg = (taglineInput.value || "").trim();
+    if (tg) {
+      lpTagline.textContent = tg;
+      lpTagline.hidden = false;
+    } else {
+      lpTagline.hidden = true;
+    }
+    syncCounters();
   }
 
   function setProfileLinks(uname) {
@@ -362,6 +637,8 @@ header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 8
     websiteInput.value = u.website || "";
     profilePictureInput.value = pic;
     coverImageInput.value = u.coverImage || "";
+    explicitlyRemovedAvatar = false;
+    explicitlyRemovedCover = false;
     var sl = u.socialLinks || {};
     youtubeInput.value = sl.youtube || "";
     instagramInput.value = sl.instagram || "";
@@ -373,9 +650,7 @@ header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 8
   }
 
   var token = "";
-  try {
-    token = localStorage.getItem("token") || "";
-  } catch (_) {}
+  try { token = localStorage.getItem("token") || ""; } catch (_) {}
 
   var decoded = token ? decodeJwt(token) : null;
   if (!token || !decoded || (decoded.exp && decoded.exp * 1000 < Date.now())) {
@@ -405,14 +680,83 @@ header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 8
     })
     .catch(function () {});
 
-  profilePictureInput.addEventListener("input", syncMediaPreviews);
-  coverImageInput.addEventListener("input", syncMediaPreviews);
-  nameInput.addEventListener("input", syncMediaPreviews);
-  usernameInput.addEventListener("input", syncMediaPreviews);
+  togglePreviewBtn.addEventListener("click", function () {
+    livePreviewCard.hidden = !livePreviewCard.hidden;
+    togglePreviewBtn.textContent = livePreviewCard.hidden ? "👁 Live Preview" : "Hide Preview";
+    syncMediaPreviews();
+  });
+
+  toggleBannerPresetsBtn.addEventListener("click", function () {
+    bannerPresetsTray.hidden = !bannerPresetsTray.hidden;
+    avatarPresetsTray.hidden = true;
+  });
+  closeBannerPresetsBtn.addEventListener("click", function () { bannerPresetsTray.hidden = true; });
+
+  toggleAvatarPresetsBtn.addEventListener("click", function () {
+    avatarPresetsTray.hidden = !avatarPresetsTray.hidden;
+    bannerPresetsTray.hidden = true;
+  });
+  closeAvatarPresetsBtn.addEventListener("click", function () { avatarPresetsTray.hidden = true; });
+
+  removeCoverBtn.addEventListener("click", function () {
+    coverImageInput.value = "";
+    explicitlyRemovedCover = true;
+    syncMediaPreviews();
+    showOk("Cover banner cleared — click Save Profile Changes to apply.");
+  });
+
+  removeAvatarBtn.addEventListener("click", function () {
+    profilePictureInput.value = "";
+    explicitlyRemovedAvatar = true;
+    syncMediaPreviews();
+    showOk("Profile photo cleared — click Save Profile Changes to apply.");
+  });
+
+  [profilePictureInput, coverImageInput, nameInput, usernameInput, categoryInput, taglineInput, bioInput].forEach(function (el) {
+    el.addEventListener("input", function () {
+      if (el === profilePictureInput && profilePictureInput.value.trim()) explicitlyRemovedAvatar = false;
+      if (el === coverImageInput && coverImageInput.value.trim()) explicitlyRemovedCover = false;
+      syncMediaPreviews();
+    });
+  });
+
+  detectLocBtn.addEventListener("click", function () {
+    if (!navigator.geolocation) return showErr("Geolocation is not supported by your browser.");
+    var orig = detectLocBtn.textContent;
+    detectLocBtn.disabled = true;
+    detectLocBtn.textContent = "Detecting…";
+    navigator.geolocation.getCurrentPosition(
+      async function (pos) {
+        try {
+          var r = await fetch("https://nominatim.openstreetmap.org/reverse?format=json&lat=" + pos.coords.latitude + "&lon=" + pos.coords.longitude);
+          var d = await r.json().catch(function () { return {}; });
+          var a = d.address || {};
+          var city = a.city || a.town || a.state_district || a.state || "";
+          var country = a.country || "";
+          var locStr = city && country ? (city + ", " + country) : (city || country || "India");
+          locationInput.value = locStr;
+          showOk("Location detected: " + locStr);
+        } catch (_) {
+          locationInput.value = "India";
+        } finally {
+          detectLocBtn.disabled = false;
+          detectLocBtn.textContent = orig;
+        }
+      },
+      function () {
+        detectLocBtn.disabled = false;
+        detectLocBtn.textContent = orig;
+        showErr("Please allow browser location permission to auto-detect.");
+      },
+      { timeout: 8000 }
+    );
+  });
 
   function compressImage(file, maxW) {
     return new Promise(function (resolve) {
-      if (!file || !file.type || file.type.indexOf("image/") !== 0) return resolve(file);
+      if (!file || !file.type || file.type === "image/gif" || file.type === "image/svg+xml" || file.type.indexOf("image/") !== 0) {
+        return resolve(file);
+      }
       var img = new Image();
       var url = URL.createObjectURL(file);
       img.onload = function () {
@@ -428,7 +772,7 @@ header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 8
         c.getContext("2d").drawImage(img, 0, 0, w, h);
         c.toBlob(function (blob) {
           if (!blob || blob.size >= file.size) return resolve(file);
-          resolve(new File([blob], file.name.replace(/\.[^/.]+$/, ".jpg"), { type: "image/jpeg" }));
+          resolve(new File([blob], (file.name || "image").replace(/\.[^/.]+$/, ".jpg"), { type: "image/jpeg" }));
         }, "image/jpeg", 0.85);
       };
       img.onerror = function () { URL.revokeObjectURL(url); resolve(file); };
@@ -438,9 +782,14 @@ header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 8
 
   async function uploadImageFile(file, kind) {
     if (!file) return;
+    if (!file.type || file.type.indexOf("image/") !== 0) {
+      return showErr("Please choose or drop a valid image file (JPG, PNG, WebP).");
+    }
     var labelEl = kind === "avatar" ? avatarUploadLabel : coverUploadLabel;
     var orig = labelEl.textContent;
     labelEl.textContent = "Uploading…";
+    if (kind === "avatar") avatarOverlayCap.textContent = "Uploading…";
+
     try {
       var compressed = await compressImage(file, kind === "cover" ? 1600 : 800);
       var presRes = await fetch(API_BASE + "/demo/presign-image", {
@@ -456,8 +805,10 @@ header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 8
           fileSize: compressed.size
         })
       });
-      var urlData = await presRes.json();
-      if (!presRes.ok || !urlData.url) throw new Error(urlData.message || "Could not sign image upload");
+      var urlData = await presRes.json().catch(function () { return {}; });
+      if (!presRes.ok || !urlData.url) {
+        throw new Error(urlData.error || urlData.message || "Could not sign image upload");
+      }
 
       var putRes = await fetch(urlData.url, {
         method: "PUT",
@@ -468,8 +819,10 @@ header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 8
 
       if (kind === "avatar") {
         profilePictureInput.value = urlData.publicUrl;
+        explicitlyRemovedAvatar = false;
       } else {
         coverImageInput.value = urlData.publicUrl;
+        explicitlyRemovedCover = false;
       }
       syncMediaPreviews();
       showOk((kind === "avatar" ? "Profile photo" : "Cover banner") + " uploaded — click Save Profile Changes!");
@@ -477,8 +830,47 @@ header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 8
       showErr(err.message || "Upload failed");
     } finally {
       labelEl.textContent = orig;
+      if (kind === "avatar") avatarOverlayCap.textContent = "Change / Drop";
     }
   }
+
+  // Click & Drag-and-drop on Cover Banner
+  coverPreviewBox.addEventListener("dragover", function (e) {
+    e.preventDefault();
+    coverPreviewBox.classList.add("dragover");
+    coverDropOverlay.hidden = false;
+  });
+  coverPreviewBox.addEventListener("dragleave", function (e) {
+    if (!coverPreviewBox.contains(e.relatedTarget)) {
+      coverPreviewBox.classList.remove("dragover");
+      coverDropOverlay.hidden = true;
+    }
+  });
+  coverPreviewBox.addEventListener("drop", function (e) {
+    e.preventDefault();
+    coverPreviewBox.classList.remove("dragover");
+    coverDropOverlay.hidden = true;
+    if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
+      uploadImageFile(e.dataTransfer.files[0], "cover");
+    }
+  });
+
+  // Click & Drag-and-drop on Avatar Circle
+  avatarDropZone.addEventListener("click", function () { avatarFileInput.click(); });
+  avatarDropZone.addEventListener("dragover", function (e) {
+    e.preventDefault();
+    avatarDropZone.classList.add("dragover");
+  });
+  avatarDropZone.addEventListener("dragleave", function () {
+    avatarDropZone.classList.remove("dragover");
+  });
+  avatarDropZone.addEventListener("drop", function (e) {
+    e.preventDefault();
+    avatarDropZone.classList.remove("dragover");
+    if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
+      uploadImageFile(e.dataTransfer.files[0], "avatar");
+    }
+  });
 
   avatarFileInput.addEventListener("change", function () {
     if (avatarFileInput.files && avatarFileInput.files[0]) {
@@ -507,6 +899,8 @@ header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 8
     saveBtn.textContent = "Saving…";
 
     try {
+      var cleanPic = profilePictureInput.value.trim();
+      var cleanCover = coverImageInput.value.trim();
       var payload = {
         name: cleanName,
         username: cleanUsername,
@@ -516,8 +910,10 @@ header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 8
         bio: bioInput.value.trim(),
         location: locationInput.value.trim(),
         website: websiteInput.value.trim(),
-        profilePicture: profilePictureInput.value.trim(),
-        coverImage: coverImageInput.value.trim(),
+        profilePicture: cleanPic,
+        coverImage: cleanCover,
+        removeProfilePicture: !cleanPic && explicitlyRemovedAvatar,
+        removeCoverImage: !cleanCover && explicitlyRemovedCover,
         socialLinks: {
           youtube: youtubeInput.value.trim(),
           instagram: instagramInput.value.trim(),
@@ -538,7 +934,7 @@ header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 8
       });
       var data = await res.json().catch(function () { return {}; });
       if (!res.ok) {
-        throw new Error(data.message || "Profile update failed");
+        throw new Error(data.message || data.error || "Profile update failed");
       }
 
       if (data.token) {
