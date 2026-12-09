@@ -112,6 +112,10 @@ footer{border-top:1px solid var(--line);padding:20px 16px;text-align:center;colo
 
     <form id="signupForm" novalidate>
       <div class="field">
+        <label for="displayName">Display Name</label>
+        <input class="input" id="displayName" name="name" type="text" autocomplete="name" placeholder="Your full name or brand name" required>
+      </div>
+      <div class="field">
         <label for="username">Username</label>
         <input class="input" id="username" name="username" type="text" autocomplete="username" placeholder="your_handle" required>
         <p class="hint">3–30 characters (letters, numbers, dots, underscores)</p>
@@ -162,6 +166,7 @@ footer{border-top:1px solid var(--line);padding:20px 16px;text-align:center;colo
   var API_BASE = (queryApi || (params.get("local") === "1" ? "http://localhost:4000" : "https://backend-k-web.vercel.app")).replace(/\/+$/, "");
 
   var form = document.getElementById("signupForm");
+  var nameInput = document.getElementById("displayName");
   var userInput = document.getElementById("username");
   var emailInput = document.getElementById("email");
   var pwInput = document.getElementById("password");
@@ -188,12 +193,13 @@ footer{border-top:1px solid var(--line);padding:20px 16px;text-align:center;colo
     okEl.classList.remove("show");
     sugRow.innerHTML = "";
 
+    var displayName = nameInput ? nameInput.value.trim() : "";
     var username = userInput.value.trim().toLowerCase();
     var email = emailInput.value.trim().toLowerCase();
     var password = pwInput.value;
 
-    if (!username || !email || !password) {
-      errEl.textContent = "Please fill in username, email, and password.";
+    if (!displayName || !username || !email || !password) {
+      errEl.textContent = "Please fill in display name, username, email, and password.";
       errEl.classList.add("show");
       return;
     }
@@ -217,7 +223,7 @@ footer{border-top:1px solid var(--line);padding:20px 16px;text-align:center;colo
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           username: username,
-          name: username,
+          name: displayName || username,
           email: email,
           password: password,
           bio: "Creator on falconspido.com"
@@ -247,10 +253,12 @@ footer{border-top:1px solid var(--line);padding:20px 16px;text-align:center;colo
         localStorage.setItem("user", JSON.stringify(data.user));
       }
 
-      okEl.textContent = "Account created! Redirecting to feed…";
+      okEl.textContent = "Account created! Redirecting…";
       okEl.classList.add("show");
       setTimeout(function () {
-        window.location.href = "/feed";
+        var redir = params.get("redirect") || "";
+        var nextUrl = (redir.charAt(0) === "/" && redir.indexOf("//") !== 0) ? redir : "/feed";
+        window.location.href = nextUrl;
       }, 750);
     } catch (err) {
       errEl.textContent = err.message || "Unable to register right now.";
