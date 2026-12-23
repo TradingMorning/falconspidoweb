@@ -1774,17 +1774,16 @@
           if (!part) continue;
           if (part.charAt(0) === "#" && part.length > 1) {
             (function (cleanTag, label) {
-              var tBtn = document.createElement("button");
-              tBtn.type = "button";
-              tBtn.className = "tag-link";
-              tBtn.textContent = label;
-              tBtn.addEventListener("click", function () {
-                state.tagFilter = cleanTag;
-                syncTagQueryParam(cleanTag);
-                renderFeed();
-                window.scrollTo({ top: 0, behavior: "smooth" });
-              });
-              container.appendChild(tBtn);
+              var slug = String(cleanTag || "").replace(/^#+/, "").trim().replace(/\s+/g, "-").replace(/-+/g, "-").replace(/^-+|-+$/g, "").toLowerCase();
+              if (!slug) {
+                container.appendChild(document.createTextNode(label));
+                return;
+              }
+              var tLink = document.createElement("a");
+              tLink.className = "tag-link";
+              tLink.href = "/tag/" + encodeURIComponent(slug);
+              tLink.textContent = label;
+              container.appendChild(tLink);
             })(part.slice(1), part);
           } else {
             container.appendChild(document.createTextNode(part));

@@ -494,10 +494,13 @@ footer{border-top:1px solid var(--line);padding:26px 16px;color:var(--mute);font
         var tagsRow = document.createElement("div");
         tagsRow.className = "scard-tags";
         p.tags.slice(0, 10).forEach(function (t) {
+          var clean = String(t || "").replace(/^#+/, "").trim();
+          var slug = clean.replace(/\s+/g, "-").replace(/-+/g, "-").replace(/^-+|-+$/g, "").toLowerCase();
+          if (!slug) return;
           var a = document.createElement("a");
           a.className = "scard-tag";
-          a.href = "/feed?tag=" + encodeURIComponent(t);
-          a.textContent = "#" + t;
+          a.href = "/tag/" + encodeURIComponent(slug);
+          a.textContent = "#" + clean;
           tagsRow.appendChild(a);
         });
         body.appendChild(tagsRow);

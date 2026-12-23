@@ -418,10 +418,17 @@ footer{border-top:1px solid var(--line);padding:26px 16px;color:var(--mute);font
   }
 
   function buildHighCtrDescription(p) {
-    var verb = p.kind === "video" ? "watch" : "view";
-    var snippet = p.description ? (p.description.slice(0, 110) + " — ") : "";
-    return "🔥 " + p.views + " Views, " + p.likesCount + " Likes, " + p.comments.length + " Comments — "
-      + snippet + verb + ' "' + p.title + '" uploaded by ' + p.user.username + " on falconspido.com.";
+    var source = String(p.description || p.title || "").replace(/\s+/g, " ").trim();
+    if (!source) {
+      var verb = p.kind === "video" ? "Watch this video" : "View this photo";
+      return verb + " uploaded by " + p.user.username + " on falconspido.com.";
+    }
+    var maxLen = 158;
+    if (source.length <= maxLen) return source;
+    var cut = source.slice(0, maxLen).trim();
+    var sp = cut.lastIndexOf(" ");
+    if (sp >= 80) cut = cut.slice(0, sp);
+    return cut.replace(/[\s\-–—|:.,;!?]+$/g, "") + "…";
   }
 
   function extractKeywords(p) {
@@ -442,11 +449,11 @@ footer{border-top:1px solid var(--line);padding:26px 16px;color:var(--mute);font
     if (!base) base = "Latest " + (kind === "video" ? "Video" : "Photo");
     base = base.replace(/^[\s\-–—|:.,;!?]+|[\s\-–—|:.,;!?]+$/g, "").trim();
     if (!base) base = "Latest " + (kind === "video" ? "Video" : "Photo");
-    var maxLen = 48;
+    var maxLen = 60;
     if (base.length > maxLen) {
       var cut = base.slice(0, maxLen).trim();
       var sp = cut.lastIndexOf(" ");
-      if (sp >= 24) cut = cut.slice(0, sp);
+      if (sp >= 28) cut = cut.slice(0, sp);
       base = cut.replace(/[\s\-–—|:.,;!?]+$/g, "") + "…";
     }
     return base + " - falconspido.com";
@@ -773,10 +780,13 @@ footer{border-top:1px solid var(--line);padding:26px 16px;color:var(--mute);font
       var tagsRow = document.createElement("div");
       tagsRow.className = "tags-row";
       p.tags.forEach(function (t) {
+        var clean = String(t || "").replace(/^#+/, "").trim();
+        var slug = clean.replace(/\s+/g, "-").replace(/-+/g, "-").replace(/^-+|-+$/g, "").toLowerCase();
+        if (!slug) return;
         var a = document.createElement("a");
         a.className = "tag-pill";
-        a.href = "/feed?tag=" + encodeURIComponent(t);
-        a.textContent = "#" + t;
+        a.href = "/tag/" + encodeURIComponent(slug);
+        a.textContent = "#" + clean;
         tagsRow.appendChild(a);
       });
       body.appendChild(tagsRow);
